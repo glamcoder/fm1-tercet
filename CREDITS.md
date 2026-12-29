@@ -1,6 +1,9 @@
 # Credits
 
-FMini-1 Pro is authored and maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder). It builds on [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1) and [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca).
+FMini-1 Pro is a fork of [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1), maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder).
+The sound engine and its filter, the 200 factory presets, the effects, the sequencer, the arpeggiator, the design of the screens,
+the web installer, the editor, the emulator and the demo sounds (`docs/sounds`) come from FMini-1. The fork adds chord mode, USB MIDI host, Bluetooth MIDI
+and the Lunar Console colour scheme. FMini-1 is based on [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca).
 
 Felucca is Leo Kuroshita's ([@kurogedelic](https://github.com/kurogedelic), [Hügelton Instruments](https://hugelton.com)). It uses and
 thanks the work below; each keeps its own licence (see [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and [LICENSES/](LICENSES/)).
