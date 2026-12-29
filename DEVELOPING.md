@@ -1,4 +1,4 @@
-# Developing FMini-1 Pro
+# Developing Tercet
 
 The guide for whoever (person or Claude) changes this firmware, or starts another one from it. [CLAUDE.md](CLAUDE.md) is the short
 list of rules and commands; [BUILDING.md](BUILDING.md) installs the toolchain; [web/EDITOR_PROTOCOL.md](web/EDITOR_PROTOCOL.md) is the
@@ -6,12 +6,12 @@ USB editor protocol. Facts here were read from the sources at v1.7.0; when a fil
 
 ## 1. What this is
 
-FMini-1 Pro is firmware for the M-VAVE FM-1 that turns it into one monophonic (optionally 12-voice) synthesizer modelled after the
+Tercet is firmware for the M-VAVE FM-1 that turns it into one monophonic (optionally 12-voice) synthesizer modelled after the
 Minimoog Model D: three oscillators, a noise source, a mixer that overloads softly, a 24 dB/oct transistor-ladder low-pass with its
 own contour, a loudness contour, an LFO, an arpeggiator, a small sequencer, three FX buses and 200 factory patches. It is a fork of
-Felucca (many engines, a sequencer, projects); FMini-1 Pro keeps Felucca's sound core, FX, MIDI, USB and storage and replaces the user
+Felucca (many engines, a sequencer, projects); Tercet keeps Felucca's sound core, FX, MIDI, USB and storage and replaces the user
 interface (`FELUCCA_FMINI_ONLY=1`: `fmini_app.c`, `ui_fmini.c`) and adds one engine (FMINI, `eng_fmini.c`). Felucca's other engines are
-still built (the regression tests render them) but FMini-1 Pro's own screens do not offer them.
+still built (the regression tests render them) but Tercet's own screens do not offer them.
 
 The hardware, as the sources use it: a JieLi AC79 chip (pi32v2 core, clang 4.0.1; an optional second core), an I2S codec, a 240 x 240
 RGB565 LCD, a key matrix with 14 labelled buttons (`panel.c`: FX SCL ENV LFO EDIT GLO HOME SAVE ARP SEQ PLAY REC OCT- OCT+), seven
@@ -27,7 +27,7 @@ they do not fit).
 | `firmware/src/` | the firmware, one compilation unit: `felucca.c` includes everything, in an order that matters |
 | `firmware/src/eng_fmini.c` | the FMINI engine: oscillators, mixer, the ladder, the contours, the 32-byte patch |
 | `firmware/src/eng_fmini_presets.h`, `eng_fmini_filter.h` | **generated**: the 200 patches; the filter's tables (do not edit) |
-| `firmware/src/fmini_app.c`, `ui_fmini.c` | FMini-1 Pro's whole UI: pages, knobs, graphs, dialogs (`fa_*`, `fmg_*`) |
+| `firmware/src/fmini_app.c`, `ui_fmini.c` | Tercet's whole UI: pages, knobs, graphs, dialogs (`fa_*`, `fmg_*`) |
 | `firmware/src/voice.c`, `fx.c`, `audio.c`, `mod.c` | voices and envelopes; the FX buses and the part mixer; the audio ISR; the modulation matrix |
 | `firmware/src/editor*.c`, `up_fm6.c`, `upreset.c`, `project.c`, `storage.c` | USB editor commands; user presets; projects; flash |
 | `firmware/src/usb.c`, `usb_host.c`, `usb_host_desc.h` | the USB device (MIDI, audio, the update SysEx); the USB MIDI host ([USB_HOST.md](USB_HOST.md)) |
@@ -36,7 +36,7 @@ they do not fit).
 | `firmware/hal/`, `firmware/loader/` | register access (only here); the update loader |
 | `tools/` | Python generators and measuring tools (floating point lives here); `build.py` is what `build.sh` runs |
 | `tests/` | host tests (`run_tests.sh`), the render harness `hostsim.c`, goldens, budgets |
-| `web/` | `site_fmini.html` (the site), `editor_fmini.html` (the patch editor), `emu/` (browser emulator), `make_fmini_installer.py` |
+| `web/` | `site_tercet.html` (the site), `editor_tercet.html` (the patch editor), `emu/` (browser emulator), `make_tercet_installer.py` |
 | `docs/` | what the site serves that is checked in: `index.html` (the installer page, generated), `emu/` (generated wasm), ad video |
 | `assets/` | splash, hero, the site's screenshots (`assets/site/*.webp`), README pictures (`assets/readme/`, `tools/gen_readme_art.py`) |
 | `.github/workflows/installer.yml` | builds the firmware and publishes the site to GitHub Pages on a push to `main` |
@@ -161,12 +161,12 @@ Text is anti-aliased and measured (`fa_ctext`, `text_w`); the layout tests rende
 graph is `FMINI_GRAPH` (17 emphasis rows x 73 columns of dB x 8, from `tools/fmini_filter.py`) shifted to the cutoff's singing pitch
 with a dotted marker at it. Screenshots for the README and the site come from the same drawing code (`tools/readme_shots.c`).
 
-**Editor.** The patch editor (`web/editor_fmini.html`, served at `/editor/`) talks to the firmware with the commands in
+**Editor.** The patch editor (`web/editor_tercet.html`, served at `/editor/`) talks to the firmware with the commands in
 `EDITOR_PROTOCOL.md` ("FMINI patch": 82 GET, 83 PUT, 84 PRESET; 1.6.1 added the octave and the library of user presets U01-U32).
 `firmware/src/editor_fmini.c` is the handler. The editor's tables are read from the device (`ED_DESC`), so a new value format needs a
 row in the protocol's table and a case in the editor's `shown()`.
 
-**Stored values.** User presets (`upreset.c`) have spare bytes at the end of the record for what FMini-1 Pro added (tempo, octave, FX
+**Stored values.** User presets (`upreset.c`) have spare bytes at the end of the record for what Tercet added (tempo, octave, FX
 globals: `UP_*_AT`), "0 = none, as every record before". A record cannot tell which filter it was made for: from 1.7.0 on, CUTOFF
 and EMPHASIS of anything saved earlier sound different (documented in the protocol; there is no migration). If a future change
 of meaning matters to users, add a marker byte there and convert on load.
@@ -198,8 +198,8 @@ A record without the tag keeps those settings. Chord mode's on/off state is pane
 | --- | --- |
 | `fmini_filter_test.c` | the ladder against the hardware numbers (section 5) |
 | `fmini_app_test.c` | every page, SAVE / PRESETS over the 200 patches and user patches, each patch's ARP / LFO / FX / LEVEL / octave |
-| `fmini_fx_test.c` | the FMini-1 Pro FX: reverb, delay and chorus types, TUBE drive, bypass at 0 |
-| `editor_test.c`, `web/test_editor_fmini.py` | the editor handler; the editor page against the real C handler in Chromium |
+| `fmini_fx_test.c` | the Tercet FX: reverb, delay and chorus types, TUBE drive, bypass at 0 |
+| `editor_test.c`, `web/test_editor_tercet.py` | the editor handler; the editor page against the real C handler in Chromium |
 | `ui_render.c` | every screen in every palette: lint (clipped, overlapping text), alignment by ink, a PNG sheet in `build/ui_new/` |
 | `regress.c` + `golden.txt`, `cpu_baseline.txt`, `target_budget.*` | render hashes of every engine and preset (the 200 FMINI ones are current in the default build; the `FELUCCA_CPU2=0` build differs for 41, see CLAUDE.md); level, DC, voices; CPU: the host's instruction counter may be missing (it was, in the sandbox: the budget is then not checked), the **static loop-instruction count** of the render functions in the chip's disassembly is always checked (+10 %) |
 | the rest | storage, projects, MIDI, USB, update loader, FX, other engines (Felucca's) |
@@ -211,14 +211,14 @@ first (a test with the number to hit), then the code.
 
 ## 9. Site, installer, emulator, release
 
-- `web/site_fmini.html` is the site (its UI text lives in one script); `web/make_fmini_installer.py` embeds the
+- `web/site_tercet.html` is the site (its UI text lives in one script); `web/make_tercet_installer.py` embeds the
   firmware package, the screenshots (`assets/site/`) and the installer logic into one self-contained page: `docs/index.html`.
 - The browser emulator: `web/emu/felucca_web.c` compiles the firmware's sources against a simulated FM-1;
   `web/emu/build_wasi.sh` (wasi-sdk 25, no Emscripten) writes `docs/emu/`. The preset lab uses the same wasm.
 - On a push to `main` that touches `firmware/`, `web/`, `tools/`, `assets/`, `docs/emu/`, `docs/fmini-ad*`, `build.sh` or the workflow,
-  `.github/workflows/installer.yml` builds the firmware and publishes the page, the package (`fmini-1-X.Y.Z.fwsc`), the editor and the
-  emulator to <https://fmini1-pro.glamcoder.org/> (a few minutes). Documents at the root do not trigger it.
-- **Release checklist:** bump `FMINI_VER_MAJ/MIN/PATCH` in `core.h` and `FW_LATEST` in `web/editor_fmini.html`; build; run the tests; regenerate `docs/emu` and `docs/index.html`; refresh the
+  `.github/workflows/installer.yml` builds the firmware and publishes the page, the package (`tercet-X.Y.Z.fwsc`), the editor and the
+  emulator to <https://tercet.glamcoder.org/> (a few minutes). Documents at the root do not trigger it.
+- **Release checklist:** bump `FMINI_VER_MAJ/MIN/PATCH` in `core.h` and `FW_LATEST` in `web/editor_tercet.html`; build; run the tests; regenerate `docs/emu` and `docs/index.html`; refresh the
   screenshots if screens changed (`tools/readme_shots.c`, then `tools/gen_readme_art.py` and the `assets/site/*.webp` it implies);
   update the protocol doc and the site text; commit; push `main`; give the owner the `.fwsc`. The owner creates the
   GitHub Release by hand. Unless the owner says otherwise, nothing has been tested on a real FM-1: say so.
@@ -245,8 +245,8 @@ For example a tonewheel-organ instrument for the FM-1. A checklist, in the order
 1. **A new repository seeded from this one** (clone it, set a new `origin`, keep the history and `LICENSE`: the code is GPL-3.0-only
    and Felucca's authorship stays in the headers; add the new work to `CREDITS.md`). Use a product name without a trademark.
 2. **Identity**: `FELUCCA_ID` in `firmware/src/felucca.c` is the package identity the installer checks (`FM-1_69770100` here; the
-   installer page accepts `FM-1_9xx`, `web/make_fmini_installer.py`); give the new firmware its own, then the product name, version
-   (`FMINI_VERSION` in `core.h`), splash (`tools/gen_splash.py`, `assets/`), `web/site_fmini.html`, README and the workflow's Pages URL.
+   installer page accepts `FM-1_9xx`, `web/make_tercet_installer.py`); give the new firmware its own, then the product name, version
+   (`FMINI_VERSION` in `core.h`), splash (`tools/gen_splash.py`, `assets/`), `web/site_tercet.html`, README and the workflow's Pages URL.
 3. **The engine**: a new `eng_<name>.c` included in `engines.c`, a new entry **appended** to `ENGINES[]`, `NENGINES` and an `ENGI_`
    constant; fill `engine_t` (eight EDIT parameters, presets, `note_on`, `render`, `block` for free-running state, `mem` for state
    that belongs to a part). Start by copying `eng_fmini.c`'s skeleton: its patch bytes, `fmini_set_patch` / `fmini_eff` hand-off,
@@ -257,7 +257,7 @@ For example a tonewheel-organ instrument for the FM-1. A checklist, in the order
 5. **The bank**: copy `fmini_bank.py` / `gen_fmini_presets.py` / `preset_lab.py`, keep the physical units, and make the generator
    check its own output.
 6. **Editor and protocol**: new commands take the next free numbers in `EDITOR_PROTOCOL.md`, with an INFO tag so the editor can tell
-   old firmware from new; mirror `editor_fmini.c`, `editor_fmini.html`, `tests/editor_test.c` and `web/test_editor_fmini.py`.
+   old firmware from new; mirror `editor_fmini.c`, `editor_tercet.html`, `tests/editor_test.c` and `web/test_editor_tercet.py`.
 7. **Tests with the code**, and the static budget for the new render functions (`tests/target_budget.py` FUNCS).
 8. **Site, installer, emulator** last: they are generated from the same sources.
 
@@ -290,7 +290,7 @@ was written: verify before reusing anything beyond ideas.
   the 72nd. A command whose reply can grow needs a check in `tests/editor_test.c` (`names_complete` is the pattern).
 - The web editor must not send one request per change: the device takes a request per pass of its main loop, between redraws of
   the panel (`ui.force` redraws it all). A drag then queues up and the device follows old positions for seconds. `queue` /
-  `flush` in `web/editor_fmini.html` keep one round in flight with the latest values; `web/test_editor_fmini.py` has a slow
+  `flush` in `web/editor_tercet.html` keep one round in flight with the latest values; `web/test_editor_tercet.py` has a slow
   device (70 ms) and a 2 s drag to hold it to that.
 - `voice.c` adds work to every engine's `vmod_t` before `e->render`; FMINI only wants the knobs. Up to 1.7.2 the "accent" there
   (velocity above 110: the loudness contour added to the cutoff) opened the ladder by up to 1.7 octaves, so a key struck hard sang a

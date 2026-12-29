@@ -2,8 +2,8 @@
 /* Copyright (C) 2026 Kerem Kilic (Ellic Studio)
  * Retains USB host enumeration and input contributed by recursivefieldinstruments (2026).
  * From Melodee (https://github.com/keremimo/melodee, firmware/src/usb_host.c at
- * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. FMini-1's changes (2026): the
- * FELUCCA_USB_HOST switch, one output ring (FMini-1 has no separate clock ring), the device side quieted on entry
+ * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. Tercet's changes (2026): the
+ * FELUCCA_USB_HOST switch, one output ring (Tercet has no separate clock ring), the device side quieted on entry
  * as a bus reset does, stuck notes released through midi_in_overflow, the product string (uh.name). */
 /* USB MIDI host on USB0 (FELUCCA_USB_HOST), included by usb.c after the SIE helpers and ep1_take.
  *

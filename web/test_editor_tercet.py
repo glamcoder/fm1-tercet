@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# web/editor_fmini.html against the firmware's real editor handler: headless Chromium with a fake Web MIDI port whose
+# web/editor_tercet.html against the firmware's real editor handler: headless Chromium with a fake Web MIDI port whose
 # SysEx goes to tests/editor_bridge.c (the C protocol code of the FMini-1 firmware, host build).
-#   web/test_editor_fmini.py [bridge-binary] [screenshot-dir]
+#   web/test_editor_tercet.py [bridge-binary] [screenshot-dir]
 import json, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -78,12 +78,12 @@ with sync_playwright() as pw:
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.expose_function("__tx", on_tx)
     pg.add_init_script(MOCK)
-    pg.goto((ROOT / "web" / "editor_fmini.html").as_uri())
+    pg.goto((ROOT / "web" / "editor_tercet.html").as_uri())
     check("loads off-line: panel greyed, Connect offered", pg.evaluate("document.body.classList.contains('off')") and pg.inner_text("#connect") in ("Conectar", "Connect"))
 
     pg.click("#connect")
     pg.wait_for_function("!document.body.classList.contains('off')", timeout=15000)
-    check("Connect: handshake, descriptors, names; status shows connected", "FMini-1 Pro" in pg.inner_text("#stxt") and not errs)
+    check("Connect: handshake, descriptors, names; status shows connected", "Tercet" in pg.inner_text("#stxt") and not errs)
     check("INFO told the page the patch commands exist", pg.evaluate("__fmini.S.canPatch") is True)
     check("the preset list has the 200 slots (all factory patches)", pg.evaluate("document.querySelectorAll('#preset option').length") >= 200)
     nm = pg.evaluate("__fmini.S.names")
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
 
     # patch bytes: OSC > OSC 1 WAVE = PLS N, MOD OSC switch, GLIDE
     pg.click("#tabs button:has-text('OSC')")
-    check("Lunar Console: the connected panel and unselected wave choices use light surfaces", pg.evaluate("""() => {
+    check("light theme: the connected panel and unselected wave choices use light surfaces", pg.evaluate("""() => {
         const panel = getComputedStyle(document.querySelector("main.panel"));
         const inactive = document.querySelector('.seg button[aria-pressed="false"]');
         if (!inactive) return false;
@@ -381,13 +381,13 @@ with sync_playwright() as pw:
     pg2.on("pageerror", lambda e: errs2.append(str(e)))
     pg2.expose_function("__tx", on_tx)
     pg2.add_init_script(MOCK2)
-    pg2.goto((ROOT / "web" / "editor_fmini.html").as_uri())
+    pg2.goto((ROOT / "web" / "editor_tercet.html").as_uri())
     pg2.click("#connect")                                               # nothing picked: the silent one, then the next
     pg2.wait_for_function("!document.body.classList.contains('off')", timeout=20000)
     labels = pg2.evaluate("[...document.querySelectorAll('#port option')].map((o) => o.textContent)")
     check("two devices named FM-1 Midi, the first silent: Connect goes on to FM-1 Midi (2), and the list shows it",
           labels == ["FM-1 Midi", "FM-1 Midi (2)"] and pg2.is_visible("#port") and pg2.input_value("#port") == "FM-1 Midi (2)")
-    check("  .. the second one connects through its own output", "FMini-1 Pro" in pg2.inner_text("#stxt") and pg2.evaluate("__fmini.S.names.length") == 200 and not errs2)
+    check("  .. the second one connects through its own output", "Tercet" in pg2.inner_text("#stxt") and pg2.evaluate("__fmini.S.names.length") == 200 and not errs2)
     pg2.click("#connect")                                               # disconnect
     pg2.wait_for_function("document.body.classList.contains('off')", timeout=5000)
     pg2.select_option("#port", "FM-1 Midi")                             # picked by hand: that port alone
@@ -397,11 +397,11 @@ with sync_playwright() as pw:
     pg2.select_option("#port", "FM-1 Midi (2)")
     pg2.click("#connect")
     pg2.wait_for_function("!document.body.classList.contains('off')", timeout=15000)
-    check("  .. and picking FM-1 Midi (2) connects again", "FMini-1 Pro" in pg2.inner_text("#stxt"))
+    check("  .. and picking FM-1 Midi (2) connects again", "Tercet" in pg2.inner_text("#stxt"))
     if errs2: print(errs2)
     pg2.close()
 
-    # A legacy release may have a numerically higher version than Pro 1.0.0.
+    # A legacy release may have a numerically higher version than Tercet.
     def legacy_tx(data):
         result = on_tx(data)
         if data[4] == 1 and result and result[-15:-12] == [0x4A, 1, 1]:
@@ -412,10 +412,10 @@ with sync_playwright() as pw:
     legacy = br.new_page(locale="en-US")
     legacy.expose_function("__tx", legacy_tx)
     legacy.add_init_script(MOCK)
-    legacy.goto((ROOT / "web" / "editor_fmini.html").as_uri())
+    legacy.goto((ROOT / "web" / "editor_tercet.html").as_uri())
     legacy.click("#connect")
     legacy.wait_for_selector("#fwpop", timeout=15000)
-    check("legacy 2.6.11 offers the Pro migration message", "original FMini-1" in legacy.inner_text("#fwpop"))
+    check("legacy 2.6.11 offers the Tercet migration message", "original FMini-1" in legacy.inner_text("#fwpop"))
 
     br.close()
 

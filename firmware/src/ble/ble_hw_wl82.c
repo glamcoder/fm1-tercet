@@ -795,7 +795,7 @@ static void hw_rx_service(void)
         drv.rx_next ^= 1u;
         drv.rx_any = 1;
         if ((st & 0xFu) == 1u)
-            drv.rx_seen = 1;                               /* (FMini-1: only a good packet, a repeat too, keeps the
+            drv.rx_seen = 1;                               /* (Tercet: only a good packet, a repeat too, keeps the
                                                             * supervision timer: an errored one does not) */
         if ((st & 0xFu) != 1u) {
             ble_hw_stat.rx_error++;                        /* HW §8 step 4: errored, length 0 */

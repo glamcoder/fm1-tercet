@@ -284,8 +284,8 @@ $CC -DT_CDC=0 -DT_UAC=1 -DT_LAYOUT=0 -DT_ON=0 -DT_48K=0 -DT_ASF=1 -DT_OUT=1 -o "
 run "USB descriptors + playback (FELUCCA_UAC_OUT): 44.1 kHz only" "$OUT/usb_desc_test"
 
 FMV=$(sed -n 's/^#define FMINI_VERSION "v\(.*\)"/\1/p' firmware/src/core.h)   # this version's files (build/ keeps older ones)
-PKG=build/fmini-1-pro-fm1-$FMV.fwsc
-APP=build/fmini-1-pro-fm1-$FMV.bin
+PKG=build/tercet-fm1-$FMV.fwsc
+APP=build/tercet-fm1-$FMV.bin
 [ -f "$PKG" ] || { echo "run ./build.sh first"; exit 1; }
 
 $CC -DOWN_PKG=1 -o "$OUT/ota_test" tests/ota_test.c
@@ -303,14 +303,14 @@ if [ -f build/gen/felucca_tables.h ]; then
     $CC -w -Ibuild/gen -Ifirmware/src -o "$OUT/chord_test" tests/chord_test.c -lm
     run "chord keys: diatonic and fixed chords, voicings, MONO root, releases, recording, ARP, MIDI IN, kits" "$OUT/chord_test"
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/fmini_chord_test" tests/fmini_chord_test.c -lm
-    run "FMini-1 chord mode: button masks, key mode, voicings, releases, MIDI, ARP and legacy chords" "$OUT/fmini_chord_test"
+    run "Tercet chord mode: button masks, key mode, voicings, releases, MIDI, ARP and legacy chords" "$OUT/fmini_chord_test"
     mkdir -p "$OUT/fa"
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -Itests -o "$OUT/fmini_app_test" tests/fmini_app_test.c -lm
-    run "FMini-1 app: the screen of every page, SAVE / PRESETS over 100 factory and the user patches, each patch its ARP, LFO, FX, LEVEL and octave, a new preset goes HOME" "$OUT/fmini_app_test" "$OUT/fa"
+    run "Tercet app: the screen of every page, SAVE / PRESETS over 100 factory and the user patches, each patch its ARP, LFO, FX, LEVEL and octave, a new preset goes HOME" "$OUT/fmini_app_test" "$OUT/fa"
     $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/fmini_filter_test" tests/fmini_filter_test.c -lm
-    run "FMini-1 filter (Minimoog ladder): sings a sine from silence (pitch, THD, 1 V/oct over the keys, KBD 0), the CUTOFF dial's singing pitches, the EMPHASIS dial's passband loss and peak, no runaway" "$OUT/fmini_filter_test"
+    run "Tercet filter (Minimoog ladder): sings a sine from silence (pitch, THD, 1 V/oct over the keys, KBD 0), the CUTOFF dial's singing pitches, the EMPHASIS dial's passband loss and peak, no runaway" "$OUT/fmini_filter_test"
     $CC -O2 -w -Ibuild/gen -Ifirmware/src -Itests -o "$OUT/fmini_fx_test" tests/fmini_fx_test.c -lm
-    run "FMini-1 FX: five stereo reverbs (decay, level, corners, type changes), seven delays, three choruses, TUBE and OUTPUT, bypass at 0" "$OUT/fmini_fx_test"
+    run "Tercet FX: five stereo reverbs (decay, level, corners, type changes), seven delays, three choruses, TUBE and OUTPUT, bypass at 0" "$OUT/fmini_fx_test"
     $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/speaker_test" tests/speaker_test.c -lm
     run "SPEAKER EQ: FLAT / LOWCUT / BASS+ responses, BASS+ harmonics of the bass, the sub cut, no offset after, headroom on a full-scale kick (#180)" "$OUT/speaker_test"
     run "DSP render (ANALOG preset 0)" "$OUT/hostsim" 0 0 1 "$OUT/render.wav"
@@ -531,7 +531,7 @@ run "regression: target cost of the render loops (pi32v2 disassembly)" python3 t
 
 run "installer CLI (fm1_install.py) against a simulated FM-1" python3 tests/install_test.py
 
-run "FMini-1 web editor: FACTORY RESET's 200 names are the firmware's (tools/gen_fmini_presets.py writes them)" \
+run "Tercet web editor: FACTORY RESET's 200 names are the firmware's (tools/gen_fmini_presets.py writes them)" \
     python3 tools/gen_fmini_presets.py --check-editor
 
 if command -v node >/dev/null 2>&1; then
@@ -543,10 +543,10 @@ fi
 
 if python3 -c "import playwright" >/dev/null 2>&1; then
     $CC -w -Ibuild/gen -Ifirmware/src -o "$OUT/editor_bridge" tests/editor_bridge.c -lm
-    run "FMini-1 web editor (web/editor_fmini.html): Chromium + the firmware's real editor handler, patch commands 82 / 83" \
-        python3 web/test_editor_fmini.py "$OUT/editor_bridge"
+    run "Tercet web editor (web/editor_tercet.html): Chromium + the firmware's real editor handler, patch commands 82 / 83" \
+        python3 web/test_editor_tercet.py "$OUT/editor_bridge"
 else
-    echo "== skip the FMini-1 web editor test (no python playwright)"
+    echo "== skip the Tercet web editor test (no python playwright)"
 fi
 
 if ! command -v emcc >/dev/null 2>&1; then

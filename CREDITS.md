@@ -1,9 +1,9 @@
 # Credits
 
-FMini-1 Pro is a fork of [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1), maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder).
+Tercet is a fork of [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1), maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder).
 The sound engine and its filter, the 200 factory presets, the effects, the sequencer, the arpeggiator, the design of the screens,
 the web installer, the editor, the emulator and the demo sounds (`docs/sounds`) come from FMini-1. The fork adds chord mode, USB MIDI host, Bluetooth MIDI
-and the Lunar Console colour scheme. FMini-1 is based on [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca).
+and a light colour scheme. Until version 1.0.3 it was called FMini-1 Pro. FMini-1 is based on [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca).
 
 Felucca is Leo Kuroshita's ([@kurogedelic](https://github.com/kurogedelic), [Hügelton Instruments](https://hugelton.com)). It uses and
 thanks the work below; each keeps its own licence (see [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and [LICENSES/](LICENSES/)).
@@ -25,12 +25,12 @@ thanks the work below; each keeps its own licence (see [LICENSE](LICENSE), [LICE
 - Second core: its start, mailbox and guards from [X0X](https://github.com/charlesvestal/fm1-x0x) by [charlesvestal](https://github.com/charlesvestal)
   with the dual-core findings of [Melodee](https://github.com/keremimo/melodee) by [keremimo](https://github.com/keremimo); its audio split,
   measurements and hardening after [Jangada](https://github.com/zednaked/jangada) by [zednaked](https://github.com/zednaked) (all GPL-3.0)
-- USB MIDI host (FMini-1, `firmware/src/usb_host.c`, `usb_host_desc.h`, the host part of `firmware/hal/fm1_usb.h`,
+- USB MIDI host (Tercet, `firmware/src/usb_host.c`, `usb_host_desc.h`, the host part of `firmware/hal/fm1_usb.h`,
   `tests/usb_host_test.c`): from [Melodee](https://github.com/keremimo/melodee) (GPL-3.0-only, at `73b54d4`) by
   [keremimo](https://github.com/keremimo) (Kerem Kilic, Ellic Studio), with the enumeration, hub handling, input, descriptor
   parser and SIE / bus tests of [recursivefieldinstruments](https://github.com/recursivefieldinstruments) (Adrien Tibi,
-  Recursive Field Instruments); adapted for FMini-1 ([USB_HOST.md](USB_HOST.md))
-- Bluetooth MIDI (FMini-1, `firmware/src/ble/`, `firmware/hal/fm1_ble.h`, `fm1_ble_rf.h`, the `tests/ble_*` tests): the
+  Recursive Field Instruments); adapted for Tercet ([USB_HOST.md](USB_HOST.md))
+- Bluetooth MIDI (Tercet, `firmware/src/ble/`, `firmware/hal/fm1_ble.h`, `fm1_ble_rf.h`, the `tests/ble_*` tests): the
   Bluetooth LE stack and the FM-1 radio driver of [Optimist](https://github.com/w0ts/optimist) (GPL-3.0-only OR MPL-2.0,
   at `517d1de`) by [w0ts](https://github.com/w0ts); the radio's start-up values (`firmware/hal/ble_rf_tables_v15.h`) are
   M-VAVE's / JieLi's (Apache-2.0); `firmware/src/midi_ble.c` after Optimist's `midi_ble.c`, `ble_devices.c`,
@@ -51,4 +51,4 @@ thanks the work below; each keeps its own licence (see [LICENSE](LICENSE), [LICE
 
 ## Historical media
 
-The [original FMini-1 promo video](docs/fmini-ad.mp4) and its [poster](docs/fmini-ad-poster.jpg) are preserved from Guilherme Ruppert’s FMini-1 project.
+The [original Tercetmo video](docs/fmini-ad.mp4) and its [poster](docs/fmini-ad-poster.jpg) are preserved from Guilherme Ruppert’s Tercetject.

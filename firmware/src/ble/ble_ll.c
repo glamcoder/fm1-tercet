@@ -86,7 +86,7 @@ static uint8_t ll_adv_pdu(uint8_t *pdu, uint8_t type, const uint8_t *d, uint8_t 
 static void ll_adv_start(void)
 {
     struct ble_hw_adv a;
-    if (!BLE_ADVERTISE)                                   /* (FMini-1: central only; every path that would advertise) */
+    if (!BLE_ADVERTISE)                                   /* (Tercet: central only; every path that would advertise) */
         return;
     a.adv = bll.adv;
     a.adv_len = bll.adv_len;
@@ -150,7 +150,7 @@ static void ll_idle(void)
         return;
     }
 #endif
-    if (bll.enabled && BLE_ADVERTISE)                     /* (FMini-1: BLE_ADVERTISE 0, central only) */
+    if (bll.enabled && BLE_ADVERTISE)                     /* (Tercet: BLE_ADVERTISE 0, central only) */
         ll_adv_start();
 }
 

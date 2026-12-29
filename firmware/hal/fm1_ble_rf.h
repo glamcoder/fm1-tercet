@@ -42,7 +42,7 @@
 #include "fm1_cc.h"
 #include "fm1_irq.h"
 #include "fm1_time.h"
-#include "ble_rf_tables_v15.h"   /* FMini-1: the committed capture, used as it is (Optimist copies it to build/gen) */
+#include "ble_rf_tables_v15.h"   /* Tercet: the committed capture, used as it is (Optimist copies it to build/gen) */
 
 #if !defined(BLE_RF_TABLES_FORMAT) || BLE_RF_TABLES_FORMAT != 3
 #error "ble_rf_tables_v15.h is not capture format 3"
