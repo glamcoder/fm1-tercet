@@ -241,6 +241,7 @@ static int midi_enqueue(uint32_t pkt, uint32_t source)
 static int usb_midi_out_ready(void);                /* a computer configured us, or a hosted device has MIDI OUT */
 #if FELUCCA_BLE && !defined(FELUCCA_LOADER)
 static void ble_midi_out(uint32_t pkt);                 /* midi_ble.c: to a connected Bluetooth device */
+static int ble_midi_out_full(void);                     /* .. 1: it has no room now, 0: it has, -1: nobody listens */
 #endif
 static void midi_out_event(uint32_t pkt)            /* from the audio ISR */
 {
@@ -252,6 +253,20 @@ static void midi_out_event(uint32_t pkt)            /* from the audio ISR */
         RING_PUBLISH();
         mo_w++;
     }
+}
+
+/* Room for a note-off that can wait (midi_control.c's echoed tones), a few places kept for new notes: 2 every output
+ * that listens has it (or none listens), 1 only one of the two does, 0 none does */
+#define MO_KEEP 8u
+static inline uint32_t midi_out_room(void)
+{
+    int32_t usb_full = usb_midi_out_ready() ? mo_w - mo_r >= MQ - MO_KEEP : -1, ble_full = -1;
+#if FELUCCA_BLE && !defined(FELUCCA_LOADER)
+    ble_full = ble_midi_out_full();
+#endif
+    if (usb_full != 1 && ble_full != 1)
+        return 2u;
+    return usb_full == 0 || ble_full == 0;
 }
 
 /* ------------------------------------------------------- descriptors --- */

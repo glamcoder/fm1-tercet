@@ -682,6 +682,10 @@ static void input_on(track_t *t, uint32_t note, uint32_t vel)
 
 static int midi_note_held(const track_t *t, uint32_t note);
 static int midi_local_held(const track_t *t, uint32_t note);
+static int midi_is_echoed(const track_t *t, uint32_t note);
+static void midi_echo_mark(const track_t *t, uint32_t note, uint32_t mc);
+static void midi_echo_end(const track_t *t, uint32_t note);
+static void midi_echo_renew(const track_t *t, uint32_t note, uint32_t mc);
 static void input_off(track_t *t, uint32_t note)
 {
     if (midi_note_held(t, note))
@@ -760,7 +764,10 @@ static void key_note_start(track_t *t, uint32_t note, uint32_t mc, uint32_t vel)
 {
     if (!midi_local_held(t, note)) {
         input_on(t, note, vel);
-        midi_out_event(0x09u | (0x90u | mc) << 8 | note << 16 | vel << 24);
+        if (!midi_is_echoed(t, note)) {           /* else a MIDI chord already sent this tone's note-on */
+            midi_echo_renew(t, note, mc);
+            midi_out_event(0x09u | (0x90u | mc) << 8 | note << 16 | vel << 24);
+        }
     }
 }
 
@@ -842,6 +849,15 @@ static void key_off(uint32_t k, track_t *t)
         if (midi_local_held(t, x))
             continue;
         input_off(t, x);
+        if (midi_note_held(t, x)) {               /* a MIDI note still sounds it: the note-off goes with that one's release */
+            if (!midi_is_echoed(t, x))
+                midi_echo_mark(t, x, mc);
+            continue;
+        }
+        if (midi_is_echoed(t, x)) {
+            midi_echo_end(t, x);
+            continue;
+        }
         midi_out_event(0x08u | (0x80u | mc) << 8 | x << 16);
     }
 }
@@ -1510,6 +1526,7 @@ static void events_block(uint32_t n)
         t->armp = t->p[P_AMODE];
         t->aholdp = t->p[P_AHOLD];
     }
+    midi_echo_flush();                                /* the echoed tones' note-offs the MIDI OUT ring had no room for */
 #if FELUCCA_FMINI_ONLY
     cm_strum_clock += (uint16_t)n;
     if (!cm_on)

@@ -186,6 +186,11 @@ its direction. Each key keeps its playback order from key-down. Strum uses integ
 boundaries. Key-up cancels the pending notes and releases the started notes. MIDI OUT, the arpeggiator and SEQ REC see each
 note as it starts. SEQ REC stores one note per slot, so a recorded chord plays back as successive notes.
 
+MIDI IN plays chord mode too: a note builds the same chord as a key (midi_control.c's `midi_play`). The chord's other tones
+go to MIDI OUT, so an external keyboard lights them; the played note itself does not echo, and strum applies to panel keys
+only. Each echoed tone gets one note-off, on the channel of its note-on, when the last MIDI note or panel key that sounds it
+lets go; a panic, All Sound Off or a preset load ends them all. Note-offs the output has no room for wait (`midi_echo`).
+
 The FM-1 user preset record's `FR_CHORD` tag stores KEY (`cm_root`), SCALE (`cm_scale`), VOICING, STRUM and strum direction.
 A record without the tag keeps those settings. Chord mode's on/off state is panel state. See [the editor protocol](web/EDITOR_PROTOCOL.md).
 
