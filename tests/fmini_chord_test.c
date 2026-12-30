@@ -272,18 +272,79 @@ static int lifecycle(track_t *t)
         bad += check("a panic with more echoed tones than the output ring holds still releases every one", n_on > 64u && n_off == n_on && b > 1u && !gates());
     }
     {   /* a panel key sharing the echoed tones: no second note-on, and its release leaves their note-offs to the MIDI chord */
-        static const uint8_t SH[] = {64, 67, 70, 60, 60, 64, 67, 70};
+        static const uint8_t SH[] = {64, 67, 70, 60, 60, 64, 67, 70};   /* 4 on, 4 off */
         mo_w = mo_r = 0;
         midi_note_event(0, C4, 100);              /* echoes 64 67 70 */
         key_down(C4_KEY);                         /* the same chord: only 60 is new to MIDI OUT */
-        key_up(C4_KEY);                           /* 60 off; 64 67 70 stay with the MIDI chord */
-        ok = gates() == 4 && mo_w == 5u;
-        midi_note_event(0, C4, 0);                /* 64 67 70 off */
+        key_up(C4_KEY);                           /* all four stay: the MIDI chord still sounds them */
+        ok = gates() == 4 && mo_w == 4u;
+        midi_note_event(0, C4, 0);                /* 60 64 67 70 off */
         ok &= !gates() && mo_w == 8u;
         for (uint32_t i = 0; i < sizeof SH; i++)
             ok &= (midi_out_q[i] >> 16 & 127u) == SH[i] && (midi_out_q[i] >> 8 & 0xF0u) == (i < 4u ? 0x90u : 0x80u);
         ok &= (midi_out_q[4] >> 8 & 0xF0u) == 0x80;
         bad += check("a panel key and a MIDI chord sharing echoed tones: one note-on and one note-off each", ok);
+    }
+    {   /* the same with the key first: its release leaves the shared tones to the MIDI chord */
+        mo_w = mo_r = 0;
+        key_down(C4_KEY);                         /* 60 64 67 70 on */
+        midi_note_event(0, C4, 100);
+        key_up(C4_KEY);
+        ok = gates() == 4 && mo_w == 4u;
+        midi_note_event(0, C4, 0);                /* 60 64 67 70 off */
+        ok &= !gates() && mo_w == 8u;
+        for (uint32_t i = 0; i < 4u; i++)
+            ok &= (midi_out_q[i + 4u] >> 16 & 127u) == MNOTES[i] && (midi_out_q[i + 4u] >> 8 & 0xF0u) == 0x80;
+        bad += check("a panel key's chord a MIDI chord still holds: its note-offs go with the MIDI release", ok);
+    }
+    {   /* CC120 and a new note in one batch: the owed note-off of its pitch does not end it */
+        uint32_t n64 = 0;
+        mo_w = mo_r = 0;
+        midi_note_event(0, C4, 100);              /* echoes 64 67 70 */
+        midi_control(0, 120u, 0);
+        midi_note_event(0, 64u, 100);
+        events_block(CTL);
+        for (uint32_t i = 0; i < mo_w; i++)
+            n64 += (midi_out_q[i] >> 8 & 0xF0u) == 0x80 && (midi_out_q[i] >> 16 & 127u) == 64u;
+        ok = !n64 && gates() == 4;
+        midi_note_event(0, 64u, 0);
+        events_block(CTL);
+        for (uint32_t i = 0; i < mo_w; i++)
+            n64 += (midi_out_q[i] >> 8 & 0xF0u) == 0x80 && (midi_out_q[i] >> 16 & 127u) == 64u;
+        bad += check("a note played right after All Sound Off is not ended by the owed note-off of its pitch", ok && n64 == 1u && !gates());
+    }
+    for (uint32_t how = 0; how < 2u; how++) {     /* more note-offs at once than the output ring holds, by the pedal and by CC123 */
+        uint8_t on[128] = {0};
+        uint32_t n_on = 0, n_off = 0, b;
+        mo_w = mo_r = 0;
+        if (!how)
+            midi_control(0, 64u, 127u);
+        for (uint32_t r = 0; r < 24u; r++) {
+            midi_note_event(0, r * 5u, 100);
+            if (!how)
+                midi_note_event(0, r * 5u, 0);
+            for (; mo_r < mo_w; mo_r++) {
+                uint32_t nt = midi_out_q[mo_r % 64u] >> 16 & 127u;
+                n_on += !on[nt];
+                on[nt] = 1;
+            }
+        }
+        midi_control(0, how ? 123u : 64u, 0);
+        for (b = 0; b < 200u; b++)                /* nobody reads: what has no room waits */
+            events_block(CTL);
+        ok = mo_w - mo_r <= 64u;
+        for (b = 0; b < 40u; b++) {
+            for (; mo_r < mo_w; mo_r++) {
+                uint32_t nt = midi_out_q[mo_r % 64u] >> 16 & 127u;
+                ok &= (midi_out_q[mo_r % 64u] >> 8 & 0xF0u) == 0x80 && on[nt];
+                n_off += on[nt];
+                on[nt] = 0;
+            }
+            events_block(CTL);
+        }
+        bad += check(how ? "CC123 with more echoed tones than the output ring holds releases every one"
+                         : "the pedal up with more echoed tones than the output ring holds releases every one",
+                     ok && n_on > 64u && n_off == n_on && !gates());
     }
     t->p[P_CHRD] = CH_OFF;
     cm_voicing = 0;

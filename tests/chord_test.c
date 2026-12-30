@@ -291,6 +291,19 @@ static int midi_in(void)
     midi(0x90, 62, 100); midi(0xB0, 120, 0);
     for (i = 0, free = 1; i < MCHORD_N; i++) free &= !mchord[i].id;
     bad += check("All Sound Off forgets the track's MIDI chords", free && !ngated(t));
+    reset();                                      /* MIDI IN's channels change under a held chord: the note-offs go where the */
+    t->p[P_CHRD] = CH_DIA3;                       /* note-ons went */
+    song.g[G_ROUTE] = 1;
+    events_block(CTL);
+    mo_w = mo_r = 0;
+    midi(0x90, 60, 100);
+    free = mo_w == 2u && (midi_out_q[0] >> 8 & 0xFFu) == 0x90u && (midi_out_q[1] >> 8 & 0xFFu) == 0x90u;
+    song.g[G_ROUTE] = 2;
+    events_block(CTL); events_block(CTL);
+    bad += check("MIDI IN's channels changed under a chord: its note-offs keep the note-ons' channel", free && mo_w == 4u &&
+                 (midi_out_q[2] >> 8 & 0xFFu) == 0x80u && (midi_out_q[3] >> 8 & 0xFFu) == 0x80u);
+    song.g[G_ROUTE] = 1;
+    events_block(CTL);
     return bad;
 }
 

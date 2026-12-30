@@ -18,17 +18,52 @@ static midi_channel_t midi_ch[16];
 static uint8_t midi_sel_on[16][128];
 #define midi_notes midi_sel_on
 static uint16_t midi_owners[NTRK];           /* avoids rescanning all 2048 entries for CC123 */
-static uint8_t midi_echoed[NTRK][16];        /* chord tones echoed to MIDI OUT (midi_play) still sounding: bit
-                                              * per pitch, so their note-offs go exactly once, whoever releases
-                                              * them (it survives the overflow's resets: seq.c's recovery clears
-                                              * mchord before midi_forget_track runs) */
-static uint8_t midi_echo_off[NTRK][16];       /* echoed tones whose note-off a panic owes: the MIDI OUT ring takes 64 events, so a
-                                              * panic sends them a few blocks at a time (midi_echo_flush) and keeps the rest here */
-static uint8_t midi_echo_owed;
-#define MIDI_ECHO_FLUSH 16u                  /* note-offs a block sends at most */
+/* The chord tones echoed to MIDI OUT (midi_play), a byte per pitch: its state and the channel its note-on went to (the
+ * track's may change while it sounds). One note-off each, when the last MIDI note or key that sounds the pitch lets go;
+ * when the output has no room for it (64 events; a pedal, CC123 or a panic can end more at once) it stays owed and
+ * midi_echo_flush sends it later. (Survives the overflow's resets: seq.c clears mchord before midi_forget_track.) */
+#define ME_ON 0x10u                          /* sounding on MIDI OUT; low 4 bits: the channel */
+#define ME_OWED 0x20u                        /* over, its note-off not sent yet */
+static uint8_t midi_echo[NTRK][128] __attribute__((section(".pool")));   /* (zeroed at boot; .bss is tight) */
+static uint8_t midi_echo_owed;               /* some pitch is ME_OWED */
+static uint8_t midi_echo_stall;              /* blocks one of two outputs had no room (a computer that does not read) */
+#define MIDI_ECHO_STALL 64u                  /* .. so many (0.2 s): the other output no longer waits for it */
 #define MIDI_PEDAL_NOTE 0x80u
-static int midi_is_echoed(const track_t *t, uint32_t note) { return (midi_echoed[trk_index(t)][note >> 3] >> (note & 7u)) & 1u; }
-static void midi_unecho(const track_t *t, uint32_t note) { midi_echoed[trk_index(t)][note >> 3] &= (uint8_t)~(1u << (note & 7u)); }
+
+static int midi_is_echoed(const track_t *t, uint32_t note) { return midi_echo[trk_index(t)][note] & ME_ON; }
+static void midi_echo_mark(const track_t *t, uint32_t note, uint32_t mc) { midi_echo[trk_index(t)][note] = (uint8_t)(ME_ON | mc); }
+static int midi_echo_room(void)
+{
+    uint32_t room = midi_out_room();
+    if (room == 2u)
+        midi_echo_stall = 0;
+    return room == 2u || (room && midi_echo_stall >= MIDI_ECHO_STALL);
+}
+
+/* the echoed pitch is over: its note-off now, or owed */
+static void __attribute__((noinline)) midi_echo_end(const track_t *t, uint32_t note)
+{
+    uint8_t *e = &midi_echo[trk_index(t)][note];
+    if (midi_echo_room()) {
+        midi_out_event(0x08u | (0x80u | (*e & 15u)) << 8 | note << 16);
+        *e = 0;
+    } else {
+        *e = (uint8_t)(ME_OWED | (*e & 15u));
+        midi_echo_owed = 1;
+    }
+}
+
+/* a note-on of the pitch goes to MIDI OUT on channel mc: a note-off still owed goes first, or (no room, the same
+ * channel) is dropped, as the new note's own will end both */
+static void midi_echo_renew(const track_t *t, uint32_t note, uint32_t mc)
+{
+    uint8_t *e = &midi_echo[trk_index(t)][note];
+    if (!(*e & ME_OWED))
+        return;
+    if (midi_echo_room() || (*e & 15u) != mc)
+        midi_out_event(0x08u | (0x80u | (*e & 15u)) << 8 | note << 16);
+    *e = 0;
+}
 
 static midi_channel_t *midi_channel(uint32_t ch)
 {
@@ -110,7 +145,6 @@ static void midi_release(uint32_t ch, uint32_t note)
     if (id) {
         mchord_t *m = mchord_of(ch, note, id);
         track_t *t = &trk[id - 1u];
-        uint32_t mc = trk_midi_ch(id - 1u);
         uint8_t nn[CHORD_MAX];
         uint32_t n = 1, i;
         nn[0] = (uint8_t)note;
@@ -122,11 +156,8 @@ static void midi_release(uint32_t ch, uint32_t note)
         }
         for (i = 0; i < n; i++)
             if (!midi_local_held(t, nn[i])) {
-                uint8_t bit = (uint8_t)(1u << (nn[i] & 7u));
-                if ((midi_echoed[id - 1u][nn[i] >> 3] & bit) && !midi_note_held(t, nn[i])) {
-                    midi_echoed[id - 1u][nn[i] >> 3] &= (uint8_t)~bit;
-                    midi_out_event(0x08u | (0x80u | mc) << 8 | nn[i] << 16);
-                }
+                if (midi_is_echoed(t, nn[i]) && !midi_note_held(t, nn[i]))
+                    midi_echo_end(t, nn[i]);
                 input_off(t, nn[i]);              /* input_off also checks other MIDI owners */
             }
     }
@@ -135,13 +166,13 @@ static void midi_release(uint32_t ch, uint32_t note)
 /* a MIDI note-on (ch, note) of track t: its chord (chord.c) or the note alone. A note another key or MIDI
  * note holds already sounds: not started again. The chord's other tones go to MIDI OUT (the chord the FM-1
  * plays, as key_on sends a key's), so an external keyboard lights them; the played note itself does not
- * echo (it came in here). Each echoed pitch is marked in midi_echoed and its note-off goes when the pitch
+ * echo (it came in here). Each echoed pitch is marked in midi_echo and its note-off goes when the pitch
  * stops sounding, whoever released it: a tone of this chord that another chord's note plays later, or keeps
  * sounding past this chord's release, is still taken care of there */
 static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
 {
     uint8_t nn[CHORD_MAX];
-    uint32_t n, i, f = 0, mc = trk_midi_ch(trk_index(t)), ti = trk_index(t);
+    uint32_t n, i, f = 0, mc = trk_midi_ch(trk_index(t));
     n = chord_build(t, note, nn);
     if (n > 1u || nn[0] != note)
         for (f = 0; f < MCHORD_N && mchord[f].id; f++)
@@ -154,10 +185,11 @@ static void midi_play(track_t *t, uint32_t ch, uint32_t note, uint32_t vel)
         if (!midi_note_held(t, nn[i]) && !midi_local_held(t, nn[i])) {
             input_on(t, nn[i], vel);
             if (nn[i] != note) {
+                midi_echo_renew(t, nn[i], mc);
                 midi_out_event(0x09u | (0x90u | mc) << 8 | nn[i] << 16 | vel << 24);
-                midi_echoed[ti][nn[i] >> 3] |= (uint8_t)(1u << (nn[i] & 7u));
-                midi_echo_off[ti][nn[i] >> 3] &= (uint8_t)~(1u << (nn[i] & 7u));   /* sounding again: no off owed */
-            }
+                midi_echo_mark(t, nn[i], mc);
+            } else if (midi_echo[trk_index(t)][note] & ME_OWED)       /* the played note's off is still owed: it goes */
+                midi_echo[trk_index(t)][note] ^= ME_OWED | ME_ON;     /* with this note's release, not under it */
         }
     if (n > 1u || nn[0] != note) {
         mchord_t *m = &mchord[f];
@@ -213,26 +245,24 @@ static void midi_pedal_up(uint32_t ch)
             midi_release(ch, note);
 }
 
-/* sends the owed note-offs of the echoed tones, MIDI_ECHO_FLUSH a call (the 64-event MIDI OUT ring would drop the rest) */
+/* once a block: the owed note-offs of the echoed tones, as many as the output has room for */
 static void __attribute__((noinline)) midi_echo_flush(void)
 {
-    uint32_t track, note, left = MIDI_ECHO_FLUSH, any = 0;
+    uint32_t track, note;
     if (!midi_echo_owed)
         return;
     for (track = 0; track < NTRK; track++)
         for (note = 0; note < 128u; note++) {
-            uint8_t bit = (uint8_t)(1u << (note & 7u));
-            if (!(midi_echo_off[track][note >> 3] & bit))
+            if (!(midi_echo[track][note] & ME_OWED))
                 continue;
-            if (!left) {
-                any = 1;
-                continue;
+            if (!midi_echo_room()) {
+                if (midi_echo_stall < MIDI_ECHO_STALL)
+                    midi_echo_stall++;
+                return;
             }
-            left--;
-            midi_echo_off[track][note >> 3] &= (uint8_t)~bit;
-            midi_out_event(0x08u | (0x80u | trk_midi_ch(track)) << 8 | note << 16);
+            midi_echo_end(&trk[track], note);
         }
-    midi_echo_owed = (uint8_t)any;
+    midi_echo_owed = 0;
 }
 
 /* Preset/project panic and CC120 must discard ownership so a later pedal-up
@@ -250,16 +280,11 @@ static void __attribute__((noinline)) midi_forget_track(uint32_t track)
         midi_ch[ch].owned[track] = 0;
     }
     midi_owners[track] = 0;
-    {   /* the echoed chord tones (midi_play) are owed their offs, so no key stays lit through a panic, CC120, a
-         * preset load or the overflow recovery (which clears mchord before this runs: only midi_echoed
-         * still knows what was echoed) */
-        uint32_t i;
-        for (i = 0; i < 16u; i++) {
-            midi_echo_off[track][i] |= midi_echoed[track][i];
-            midi_echoed[track][i] = 0;
+    for (note = 0; note < 128u; note++)       /* no echoed tone stays lit through a panic, CC120, a preset load or the */
+        if (midi_echo[track][note] & ME_ON) { /* overflow recovery: their note-offs are owed (midi_echo_flush) */
+            midi_echo[track][note] ^= ME_ON | ME_OWED;
+            midi_echo_owed = 1;
         }
-        midi_echo_owed = 1;                   /* (sent by midi_echo_flush, once a block) */
-    }
     mchord_forget(track);
 #if FELUCCA_FMINI_ONLY
     if (track == 0u)

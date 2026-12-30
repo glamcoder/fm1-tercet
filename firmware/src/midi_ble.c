@@ -117,6 +117,11 @@ static void ble_midi_out(uint32_t pkt)
     bmo_w++;
 }
 
+static int ble_midi_out_full(void)
+{
+    return ble_out_on ? bmo_w - bmo_r >= BMQ - 8u : -1;
+}
+
 /* the TIMER5 tick (main.c, the UART's 2 kHz slot): BLE in -> the MIDI ring; a link that ended -> every held note
  * released (the audio ISR's midi_in_overflow path, as the USB host) */
 static __attribute__((noinline)) void ble_midi_poll(void)
