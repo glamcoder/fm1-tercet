@@ -2,7 +2,7 @@
 
 Tercet: Minimoog-style firmware for the M-VAVE FM-1 (a fork of [Felucca](https://github.com/hugelton/Felucca), GPL-3.0-only,
 by Leo Kuroshita, through [FMini-1](https://github.com/ruppert/fmini-1) by Guilherme Ruppert, the project this one is a fork of).
-Maintained by Georgiy Mogelashvili (@glamcoder). Called FMini-1 Pro until 1.0.3. Repository: <https://github.com/glamcoder/tercet>. Site, installer,
+Maintained by Georgiy Mogelashvili (@glamcoder). Called FMini-1 Pro until 1.0.3. Repository: <https://github.com/glamcoder/fm1-tercet>. Site, installer,
 patch editor and browser emulator: <https://tercet.glamcoder.org/>.
 
 The long guide is [DEVELOPING.md](DEVELOPING.md) (architecture, the filter, presets, editor, tests, release, and how to start a
