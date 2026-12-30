@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # FMini-1: the 200 factory patches (000-199) -> firmware/src/eng_fmini_presets.h
 #   python3 tools/gen_fmini_presets.py            (writes the header; the header is checked in, the build does not run this)
-#   (also writes the 200 names into the web editor's FACTORY RESET list, web/editor_fmini.html FACTORY_NAMES)
+#   (also writes the 200 names into the web editor's FACTORY RESET list, web/editor_tercet.html FACTORY_NAMES)
 #   python3 tools/gen_fmini_presets.py --check-editor   (tests/run_tests.sh: the editor's names are the header's, exit 1 if not)
 #
 # The bank itself is tools/fmini_bank.py: one call of add() per patch, in the order of the PRESETS list, written in
@@ -207,7 +207,7 @@ def check(bank):
         assert P[i]["oct"] == -1, "%03d %s: a brass patch comes in with OCT-1" % (i, P[i]["name"])
 
 
-EDITOR = HERE.parent / "web" / "editor_fmini.html"
+EDITOR = HERE.parent / "web" / "editor_tercet.html"
 HEADER = HERE.parent / "firmware" / "src" / "eng_fmini_presets.h"
 NAMES_RE = re.compile(r"const FACTORY_NAMES = (\[.*?\]);")
 
@@ -216,7 +216,7 @@ def editor_names(names):
     """the editor's FACTORY RESET list (FACTORY_NAMES), in slot order"""
     html = EDITOR.read_text()
     m = NAMES_RE.search(html)
-    assert m, "web/editor_fmini.html: no FACTORY_NAMES"
+    assert m, "web/editor_tercet.html: no FACTORY_NAMES"
     EDITOR.write_text(html[:m.start(1)] + json.dumps(names, ensure_ascii=False) + html[m.end(1):])
 
 

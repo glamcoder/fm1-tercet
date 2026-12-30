@@ -1,15 +1,15 @@
 name: Bug report
-description: Something in FMini-1 Pro doesn't work as it should (one bug per issue)
+description: Something in Tercet doesn't work as it should (one bug per issue)
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Issues are for reproducible bugs only. Suggestions, ideas or Questions go to [Discussions](https://github.com/glamcoder/fmini-1-pro/discussions).
+        Issues are for reproducible bugs only. Suggestions, ideas or Questions go to [Discussions](https://github.com/glamcoder/tercet/discussions).
   - type: input
     id: version
     attributes:
-      label: FMini-1 Pro version
+      label: Tercet version
       description: The version appears during boot and on GLOBAL > ABOUT.
       placeholder: "v0.0.0"
     validations:

@@ -1583,8 +1583,8 @@ static void fa_mon_dialog(void)
     fa_ctext(120, 190, &AF_S, FA_SEL ": SCROLL   " FA_ALG "/KEY: BACK", FA_MU);
 }
 
-/* SUPPORT FMINI-1!! (GLOBAL, row 5): the Ko-fi QR code (25 x 25 modules, bit 24 = column 0) */
-#include "fmini_support_qr.h"
+/* SUPPORT (GLOBAL, row 5): the QR code of the site's support page, which has the links (25 x 25 modules, bit 24 = column 0) */
+#include "tercet_support_qr.h"
 /* the largest font whose text fits in 228 px (the screen is 240 wide) */
 static const aafont_t *fa_fit(const char *s)
 {
@@ -1637,16 +1637,16 @@ static void fa_support_dialog(void)
         c = 0;
         while (c < 25) {                                  /* one rectangle per run of dark modules */
             int32_t st = c;
-            if (!((FA_KOFI_QR[r] >> (24 - c)) & 1u)) {
+            if (!((FA_TIP_QR[r] >> (24 - c)) & 1u)) {
                 c++;
                 continue;
             }
-            while (c < 25 && ((FA_KOFI_QR[r] >> (24 - c)) & 1u))
+            while (c < 25 && ((FA_TIP_QR[r] >> (24 - c)) & 1u))
                 c++;
             cv_rect(qx + 12 + st * 3, qy + 12 + r * 3, (c - st) * 3, 3, FA_RGB(0, 0, 0));
         }
     }
-    fa_ctext(120, 190, fa_fit("ko-fi.com/glamcoder"), "ko-fi.com/glamcoder", FA_CR);
+    fa_ctext(120, 198, fa_fit("tercet.glamcoder.org/tip"), "tercet.glamcoder.org/tip", FA_CR);
 }
 
 #if FELUCCA_BLE
@@ -1796,7 +1796,7 @@ static void fa_gl_dialog(void)
         }
         fa_line(113, "NOTE PRIORITY", glo_note_prio == 2u ? "HIGH" : glo_note_prio == 0u ? "LAST" : "LOW", fa_gl_row == 3u);
         fa_line(62 + 17 * FA_GL_FR, "FACTORY RESET", ">", fa_gl_row == FA_GL_FR);
-        fa_line(62 + 17 * FA_GL_SUP, "SUPPORT FMINI-1 PRO", ">", fa_gl_row == FA_GL_SUP);
+        fa_line(62 + 17 * FA_GL_SUP, "SUPPORT", ">", fa_gl_row == FA_GL_SUP);
         fa_line(62 + 17 * FA_GL_ABT, "ABOUT", ">", fa_gl_row == FA_GL_ABT);
         fa_ctext(120, 199, &AF_S, FA_SEL "  " FA_ALG "  " FA_GLO "=BACK", FA_MU);
     } else if (fa_gl == 4u) {                             /* MIDI SETTINGS: the MIDI options, one folder down */
@@ -1981,7 +1981,6 @@ static void fa_page_draw(void)
         cv_rect(15 + (3 - (int32_t)i) / 2, 5 + (int32_t)i, 13, 1, FA_OR);
         cv_rect(11 + (3 - (int32_t)i) / 2, 10 + (int32_t)i, 13, 1, FA_RED);
     }
-    cv_text_on(33, 3, &AF_X, "PRO", FA_CR, FA_PAPER);
     {
         static const uint8_t TW[FA_NPAGE] = {24, 22, 20, 22, 30, 30, 18};
         int32_t tx = 60;
@@ -2198,8 +2197,8 @@ static void fa_draw(void)
     }
 }
 
-#include "fmini_splash.h"
-static void fa_splash(void)                              /* Lunar Console artwork with the live version number at power-on. */
+#include "tercet_splash.h"
+static void fa_splash(void)                              /* the Tercet artwork with the live version number at power-on */
 {
     uint32_t band, x, y;
     for (band = 0; band < 2u; band++) {
@@ -2220,13 +2219,17 @@ static void fa_about(void)
     for (band = 0; band < 2u; band++) {
         cv_begin(240, 120, FA_PAPER);
         cv_oy = -(int32_t)band * 120;
-        fa_ctext(120, 25, &AF_N, "FMini-1 Pro", FA_OR);
-        fa_ctext(120, 65, &AF_M, "Georgiy Mogelashvili", FA_CR);
-        fa_ctext(120, 85, &AF_S, "@glamcoder", FA_CR);
-        cv_rect(22, 116, 196, 1, FA_RULE);
-        fa_ctext(120, 132, &AF_S, "FMini-1 by Guilherme Ruppert", FA_CR);
-        fa_ctext(120, 156, &AF_S, "Felucca by Leo Kuroshita", FA_CR);
-        fa_ctext(120, 179, &AF_S, "GPL-3.0-only", FA_CR);
+        fa_ctext(120, 14, &AF_N, "Tercet", FA_OR);
+        fa_ctext(120, 46, &AF_M, "Georgiy Mogelashvili", FA_CR);
+        fa_ctext(120, 66, &AF_S, "tercet.glamcoder.org", FA_CR);
+        cv_rect(22, 90, 196, 1, FA_RULE);
+        fa_ctext(120, 100, &AF_S, "Based on", FA_CR);
+        fa_ctext(120, 116, &AF_M, "FMini-1", FA_OR);           /* the original: the one screen that names it */
+        fa_ctext(120, 136, &AF_S, "by Guilherme Ruppert", FA_CR);
+        fa_ctext(120, 152, &AF_S, "ruppert.github.io/fmini-1", FA_CR);
+        cv_rect(22, 174, 196, 1, FA_RULE);
+        fa_ctext(120, 182, &AF_S, "Felucca by Leo Kuroshita", FA_CR);
+        fa_ctext(120, 198, &AF_S, "GPL-3.0-only", FA_CR);
         fa_ctext(120, 216, &AF_S, FMINI_VERSION, FA_OR);
         cv_oy = 0;
         cv_blit(0, band * 120u);

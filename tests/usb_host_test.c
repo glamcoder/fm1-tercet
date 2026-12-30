@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 Kerem Kilic (Ellic Studio)
  * Retains the USB host SIE/bus fixture contributed by recursivefieldinstruments (2026).
  * From Melodee (https://github.com/keremimo/melodee, tests/usb_host_test.c at
- * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. FMini-1's changes (2026): its usb.c
+ * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. Tercet's changes (2026): its usb.c
  * (one output ring, no clock ring), the stuck-note release (midi_in_overflow), the device side quieted on entry,
  * the product string, TRS MIDI alongside, malformed packets; built with and without USB audio / the update SysEx. */
 /* USB MIDI host (firmware/src/usb_host.c, usb_host_desc.h): the production code against a model of the SIE and of
@@ -370,7 +370,7 @@ static void mock_ep4_send(void *p, uint32_t n) { (void)p; (void)n; }
 #define HALF_FRAMES 128
 #include "../firmware/src/usb.c"
 
-/* FMini-1's output: midi_out_event queues when a computer or a hosted device takes MIDI; 1 = queued */
+/* Tercet's output: midi_out_event queues when a computer or a hosted device takes MIDI; 1 = queued */
 static int emit(uint32_t pkt)
 {
     uint32_t w = mo_w;
@@ -1036,7 +1036,7 @@ static void test_device_mode_untouched(void)
     puts("USB host: off at boot, the device side starts as before: OK");
 }
 
-/* ------------------------------------------------- FMini-1's additions --- */
+/* ------------------------------------------------- Tercet's additions --- */
 static void test_name(void)
 {
     char b[24];

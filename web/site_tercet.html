@@ -1,15 +1,15 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-only
-     FMini-1 Pro site + installer. The installer logic is the Felucca installer's (Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments) -->
+     Tercet site + installer. The installer logic is the Felucca installer's (Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="FMini-1 Pro: a Minimoog emulation firmware for the M-VAVE FM-1, based on FMini-1 by Guilherme Ruppert, with Chord Mode, USB MIDI Host, Bluetooth LE MIDI, 3 oscillators, ladder filter, 200 presets, arpeggiator, and sequencer.">
+<meta name="description" content="Tercet: a Minimoog emulation firmware for the M-VAVE FM-1, based on FMini-1 by Guilherme Ruppert, with Chord Mode, USB MIDI Host, Bluetooth LE MIDI, 3 oscillators, ladder filter, 200 presets, arpeggiator, and sequencer.">
 <link rel="icon" href="./favicon.png">
-<meta property="og:image" content="https://fmini1-pro.glamcoder.org/pro-social.png">
-<title>FMini-1 Pro — a Minimoog emulation for the M-Vave FM-1</title>
+<meta property="og:image" content="https://tercet.glamcoder.org/social.png">
+<title>Tercet — a Minimoog emulation for the M-Vave FM-1</title>
 <style>
   :root {
     --bg: #ebe8dd; --surface: #f6f3eb; --surface2: #dfdccf; --line: #777569; --fg: #222522; --dim: #474b43; --mute: #57594e;
@@ -291,7 +291,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="FMini-1 Pro">FMini-1 Pro</a>
+    <a class="brand" href="#top" aria-label="Tercet">Tercet</a>
     <nav>
       <a href="#features" data-t="nav_f"></a>
       <a href="#chord" data-t="nav_cm"></a>
@@ -310,7 +310,7 @@
 <main>
   <section class="stage wrap" id="top">
     <div>
-      <h1 class="logo">FMini-1 Pro</h1>
+      <h1 class="logo">Tercet</h1>
       <p class="by"><span data-t="by_a">Based on</span> <a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a> <span data-t="by_b">by Guilherme Ruppert, with chord mode, USB MIDI host and Bluetooth MIDI added by Georgiy Mogelashvili.</span></p>
       <p class="tag" data-t="announce"></p>
       <div class="cta">
@@ -321,7 +321,7 @@
     </div>
     <div class="devices">
       <figure class="fm">
-        <img class="body" id="fm-body" alt="M-VAVE FM-1 running FMini-1 Pro">
+        <img class="body" id="fm-body" alt="M-VAVE FM-1 running Tercet">
         <div class="lcd"><img id="fm-screen" alt=""></div>
       </figure>
     </div>
@@ -547,13 +547,13 @@
 
 <footer>
   <div class="wrap">
-    <span class="mk">FMini-1 Pro</span>
+    <span class="mk">Tercet</span>
     <span class="credits"><a href="https://github.com/glamcoder">Georgiy Mogelashvili (@glamcoder)</a> · <a href="https://github.com/ruppert/fmini-1">FMini-1 by Guilherme Ruppert</a><br><span data-t="cr_made"></span> <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a><span data-t="cr_made2"></span><br><span data-t="cr_moog"></span><br><span data-t="cr_ai"></span></span><br><br>
-    FMini-1 Pro builds on FMini-1 by Guilherme Ruppert and Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>, with its CrispyZebra waveforms, drum voices, Sample Pack and Fukiai icons (MIT).<br>
+    Tercet builds on FMini-1 by Guilherme Ruppert and Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>, with its CrispyZebra waveforms, drum voices, Sample Pack and Fukiai icons (MIT).<br>
     Font: Inter Tight (The Inter Project Authors, SIL OFL 1.1). Samples: Versilian Studios VSCO-2 Community Edition and VCSL (CC0 1.0).<br>
     FM6 engine: msfa from Dexed (Google Inc., Pascal Gauthier, Apache-2.0). The package also holds three JieLi AC79 SDK files, uboot.boot, cfg_tool.bin and eq_cfg_hw.bin (JieLi Technology, Apache-2.0). Licences: <a href="./licenses/LICENSING.md">LICENSING</a>, <a href="./licenses/LICENSE">GPL-3.0</a>, <a href="./licenses/">all</a>.<br>
     M-VAVE and FM-1 are trademarks of their respective owners.<br>
-    <span data-t="license"></span> <a href="./source/">Corresponding source</a> · <a href="https://github.com/glamcoder/fmini-1-pro">GitHub</a>
+    <span data-t="license"></span> <a href="./source/">Corresponding source</a> · <a href="https://github.com/glamcoder/tercet">GitHub</a>
   </div>
 </footer>
 <script type="module">
@@ -565,14 +565,14 @@ const TEXT = {
     compat: "Поддерживает новые ревизии FM-1 (с флеш-памятью UC25HQ80).",
     warn: "Не отключайте USB-кабель во время записи.",
     install: "Установить", other: "English",
-    det: "Найдено устройство: ", det_ota: " (в режиме обновления)", det_fw: " · установка FMini-1 Pro ",
+    det: "Найдено устройство: ", det_ota: " (в режиме обновления)", det_fw: " · установка Tercet ",
     editor: "Редактор (после установки: редактируйте звуки и секвенции с компьютера)",
     direct: "Подключите USB-кабель напрямую к компьютеру. Программатор или Transporter не нужны.",
-    beta: "FMini-1 Pro — экспериментальная прошивка. Автор не несёт ответственности за возможные повреждения или некорректную работу вашего FM-1. Используйте на свой страх и риск.",
+    beta: "Tercet — экспериментальная прошивка. Автор не несёт ответственности за возможные повреждения или некорректную работу вашего FM-1. Используйте на свой страх и риск.",
     nosecure: "Для работы Web MIDI откройте эту страницу по HTTPS или через http://localhost (в Chrome или Edge).",
     nomidi: "Этот браузер не поддерживает Web MIDI. Откройте страницу в Chrome или Edge.", loadfail: "Не удалось загрузить: ",
     start: "Запуск", verify: "Проверка", loader: "Переход в режим обновления", write: "Запись",
-    reboot: "Перезагрузка", done: "Готово! На вашем FM-1 установлена FMini-1 Pro", e_support: "Поддержка", h_support: "Поддержать разработчиков", l_support: "Два проекта, два автора. Выберите, чью работу поддержать, — или обоих.", tip_t: "Прошивка установлена!", tip_b: "Если вам нравится прошивка, вы можете поддержать Guilherme Ruppert за оригинальную FMini-1, Георгия Могелашвили за дополнения — или обоих. Спасибо!", tip_x: "Закрыть", donate: "Поддержать", donate_s: "☕", stopped: "Остановлено. Переподключите USB-кабель и нажмите «Установить» снова.",
+    reboot: "Перезагрузка", done: "Готово! На вашем FM-1 установлена Tercet", e_support: "Поддержка", h_support: "Поддержать разработчиков", l_support: "Два проекта, два автора. Выберите, чью работу поддержать, — или обоих.", tip_t: "Прошивка установлена!", tip_b: "Если вам нравится прошивка, вы можете поддержать Guilherme Ruppert за оригинальную FMini-1, Георгия Могелашвили за дополнения — или обоих. Спасибо!", tip_x: "Закрыть", donate: "Поддержать", donate_s: "☕", stopped: "Остановлено. Переподключите USB-кабель и нажмите «Установить» снова.",
     error: "Ошибка: ",
     denied: "Доступ к MIDI (SysEx) запрещён. Разрешите MIDI в настройках сайта (в адресной строке) и нажмите «Установить» снова.",
     notfound: "FM-1 не найден. Проверьте USB-кабель (должен передавать данные), закройте другие MIDI-приложения и нажмите «Установить» снова.",
@@ -588,7 +588,7 @@ const TEXT = {
     license: "GPL-3.0, без гарантий. Исходный код:",
     ready: "Готово. Подключите FM-1 и нажмите «Установить».",
     step1: "Подключить", step2: "Установить", step3: "Играть",
-    s1: "Подключите FM-1 к компьютеру с помощью USB-кабеля для передачи данных.", s2: "Нажмите «Установить»: устройство определится и запишется нужная прошивка. Не отключайте кабель до появления надписи «Готово».", s3: "Синтезатор перезагрузится с заставкой FMini-1 Pro.",
+    s1: "Подключите FM-1 к компьютеру с помощью USB-кабеля для передачи данных.", s2: "Нажмите «Установить»: устройство определится и запишется нужная прошивка. Не отключайте кабель до появления надписи «Готово».", s3: "Синтезатор перезагрузится с заставкой Tercet.",
     ph_verify: "Проверка", ph_loader: "Режим обновления", ph_write: "Запись", ph_reboot: "Перезагрузка", ph_done: "Готово",
     tagline: "Эмуляция Minimoog для M-VAVE FM-1 (моно/поли)",
     feat: "Режим аккордов · USB MIDI Host · Bluetooth LE MIDI · 3 осциллятора · фильтр ladder · 200 пресетов",
@@ -600,14 +600,14 @@ const TEXT = {
     compat: "Supports the new FM-1 versions (with the UC25HQ80 flash chip).",
     warn: "Do not unplug the USB cable while writing.",
     install: "Install", other: "Русский",
-    det: "Detected device: ", det_ota: " (in update mode)", det_fw: " · installing FMini-1 Pro ",
+    det: "Detected device: ", det_ota: " (in update mode)", det_fw: " · installing Tercet ",
     editor: "Editor (after installing: edit sounds and sequences from the computer)",
     direct: "Connect the USB cable directly to the computer. No probe or Transporter is needed.",
-    beta: "FMini-1 Pro is an experimental release. The author accepts no responsibility if your FM-1 is damaged or misbehaves because of this custom firmware. Use it at your own risk.",
+    beta: "Tercet is an experimental release. The author accepts no responsibility if your FM-1 is damaged or misbehaves because of this custom firmware. Use it at your own risk.",
     nosecure: "Web MIDI requires HTTPS or http://localhost. Open this page over HTTPS or localhost in Chrome or Edge.",
     nomidi: "This browser cannot do it. Open the page in Chrome or Edge.", loadfail: "Could not load: ",
     start: "Starting", verify: "Verifying", loader: "Switching to update mode", write: "Writing",
-    reboot: "Restarting", done: "Done! Your keyboard is running FMini-1 Pro", e_support: "Support", h_support: "Support the developers", l_support: "Two projects, two people. Pick whose work you want to support, or both.", tip_t: "Firmware installed!", tip_b: "If you like it, consider a tip: to Guilherme Ruppert for the original FMini-1, to Georgiy Mogelashvili for the additions, or to both. Thank you!", tip_x: "Close", donate: "Support", donate_s: "☕", stopped: "Stopped. Replug the USB cable and press Install again.",
+    reboot: "Restarting", done: "Done! Your keyboard is running Tercet", e_support: "Support", h_support: "Support the developers", l_support: "Two projects, two people. Pick whose work you want to support, or both.", tip_t: "Firmware installed!", tip_b: "If you like it, consider a tip: to Guilherme Ruppert for the original FMini-1, to Georgiy Mogelashvili for the additions, or to both. Thank you!", tip_x: "Close", donate: "Support", donate_s: "☕", stopped: "Stopped. Replug the USB cable and press Install again.",
     error: "Error: ",
     denied: "MIDI (SysEx) access was not allowed. Allow MIDI in the site settings (address bar) and press Install again.",
     notfound: "No FM-1 found. Check the USB cable (a data cable), close other apps that use MIDI, and press Install again.",
@@ -623,7 +623,7 @@ const TEXT = {
     license: "GPL-3.0, no warranty. Source:",
     ready: "Ready. Connect your FM-1 and press Install.",
     step1: "Connect", step2: "Install", step3: "Play",
-    s1: "Plug the FM-1 into the computer with a USB data cable.", s2: "Press Install: the device is detected and the right firmware is written. Keep the cable connected until it says Done.", s3: "The keyboard restarts as FMini-1 Pro with its splash screen.",
+    s1: "Plug the FM-1 into the computer with a USB data cable.", s2: "Press Install: the device is detected and the right firmware is written. Keep the cable connected until it says Done.", s3: "The keyboard restarts as Tercet with its splash screen.",
     ph_verify: "Verify", ph_loader: "Update mode", ph_write: "Write", ph_reboot: "Restart", ph_done: "Done",
     tagline: "A Minimoog emulation for the M-VAVE FM-1 (mono/poly)",
     feat: "Chord Mode · USB MIDI Host · Bluetooth LE MIDI · 3 oscillators · ladder filter · 200 presets",
@@ -635,7 +635,7 @@ const TEXT = {
 const SITE = {
   ru: {
     nav_f: "Звук", nav_cm: "Аккорды", nav_s: "Экраны", nav_ft: "Возможности", nav_ed: "Редактор", nav_i: "Установить",
-    sub: "Открытая прошивка, превращающая M-VAVE FM-1 в монофонический и полифонический синтезатор. FMini-1 Pro использует моделирование аналоговых схем (Analog Circuit Modelling) по реальным схемам Minimoog, а также добавляет режим аккордов, USB MIDI Host и беспроводной Bluetooth LE MIDI.",
+    sub: "Открытая прошивка, превращающая M-VAVE FM-1 в монофонический и полифонический синтезатор. Tercet использует моделирование аналоговых схем (Analog Circuit Modelling) по реальным схемам Minimoog, а также добавляет режим аккордов, USB MIDI Host и беспроводной Bluetooth LE MIDI.",
     chip_f: "Фильтр ladder", chip_p: "200 пресетов", chip_bt: "Bluetooth & USB MIDI Host",
     cta_install: "Установить сейчас", cta_try: "Попробовать в браузере", cta_screens: "Смотреть экраны",
     h_sound: "Звук", l_sound: "Каждый блок панели Minimoog занимает своё место на экране 240 × 240 FM-1 — с физическими ручками для живой игры. Звуковой движок — из FMini-1 от Guilherme Ruppert.",
@@ -645,7 +645,7 @@ const SITE = {
     f4t: "200 пресетов", f4d: "Двадцать банков по десять звуков: жёсткие и мягкие лиды, басы, пэды, струнные, брассы, плаки, клавишные, атмосферы и эффекты.",
     f5t: "Режим аккордов, арпеджиатор и секвенсор", f5d: "Нажмите HOME + ARP для режима аккордов с войсингом и направленным страмом. ARP включает арпеджиатор (удержание — HOLD), а секвенсор записывает до 64 нот (REC / PLAY).",
     f6t: "Эффекты на каждый пресет", f6d: "Реверберация, дилэй, хорус и драйв — каждый пресет хранит свою комбинацию, чтобы басы, лиды и пэды звучали в своём пространстве.",
-    h_screens: "Экраны", l_screens: "Интерфейс Lunar Console создан специально для экрана FM-1 с высокой контрастностью, регуляторами, переключателями и графиками фильтра и огибающих. Выберите страницу:",
+    h_screens: "Экраны", l_screens: "Интерфейс создан специально для экрана FM-1 с высокой контрастностью, регуляторами, переключателями и графиками фильтра и огибающих. Выберите страницу:",
     views: [
       { t: "CTRL · Контроллеры", d: "Общий строй, глайд, глубина модуляции и скорость LFO (кнопка LFO).", l: ["Четыре ручки: TUNE, GLIDE, MOD MIX и LFO RATE", "Переключатели MOD OSC, MOD FLT, GLIDE и LFO SQR"] },
       { t: "OSC · Банк осцилляторов", d: "Три осциллятора: октавный диапазон, форма волны и расстройка 2-го и 3-го осцилляторов.", l: ["Диапазоны LO, 32', 16', 8', 4' и 2'", "Шесть форм волны с наглядной графикой на экране"] },
@@ -667,10 +667,10 @@ const SITE = {
     ],
     l_feat: "Что добавлено в этой версии и что взято из FMini-1.",
     g_added: "Добавлено в этой версии", g_orig: "Из FMini-1, автор — Guilherme Ruppert",
-    ft13t: "Оформление Lunar Console", ft13d: "Экраны FMini-1 в светлой контрастной цветовой гамме — на устройстве и на веб-страницах.",
+    ft13t: "Светлое оформление", ft13d: "Экраны FMini-1 в светлой контрастной цветовой гамме — на устройстве и на веб-страницах.",
     by_a: "На основе", by_b: "от Guilherme Ruppert. Режим аккордов, USB MIDI Host и Bluetooth MIDI добавил Георгий Могелашвили.",
     e_org: "Оригинал", h_org: "Создано на основе FMini-1",
-    l_org: "FMini-1 Pro — форк FMini-1, прошивки в стиле Minimoog от Guilherme Ruppert. Звуковой движок, пресеты, эффекты, секвенсор, арпеджиатор и дизайн экранов взяты из его проекта. FMini-1 Pro отдельно развивает Георгий Могелашвили; это не официальный релиз FMini-1.",
+    l_org: "Tercet — форк FMini-1, прошивки в стиле Minimoog от Guilherme Ruppert. Звуковой движок, пресеты, эффекты, секвенсор, арпеджиатор и дизайн экранов взяты из его проекта. Tercet отдельно развивает Георгий Могелашвили; это не официальный релиз FMini-1. До версии 1.0.3 проект назывался FMini-1 Pro.",
     org_cr: "USB MIDI Host и Bluetooth MIDI адаптированы из открытых проектов:", org_site: "Сайт FMini-1", org_src: "FMini-1 на GitHub",
     sup_o: "FMini-1, оригинал", sup_od: "Автор — Guilherme Ruppert: звуковой движок, пресеты, эффекты и интерфейс, на которых построена эта прошивка.", sup_ob: "Поддержать FMini-1 (Guilherme)",
     sup_f: "Дополнения этого форка", sup_fd: "Автор — Георгий Могелашвили: режим аккордов, USB MIDI Host, Bluetooth MIDI и поддержка этой версии.", sup_fb: "Поддержать этот форк (Георгий)",
@@ -685,14 +685,14 @@ const SITE = {
     ft6t: "64-шаговый секвенсор", ft6d: "Записывайте до 64 нот (REC) и воспроизводите секвенции (PLAY).",
     ft7t: "Арпеджиатор", ft7d: "Одно нажатие включает/выключает, удержание активирует HOLD.",
     ft8t: "Веб-редактор", ft8d: "Редактируйте звуки, пресеты и бэкапы прямо в браузере по USB-MIDI.",
-    ft9t: "Онлайн-эмулятор", ft9d: "Попробуйте FMini-1 Pro прямо в браузере без установки прошивки.",
+    ft9t: "Онлайн-эмулятор", ft9d: "Попробуйте Tercet прямо в браузере без установки прошивки.",
     h_install: "Установка", l_install: "Установщик работает прямо в браузере: проверяет, что подключён FM-1, и записывает прошивку по USB-кабелю.",
     nav_man: "Инструкция",
     smp_h: "Примеры первых пресетов", smp_l: "Десять 10-секундных примеров из оригинальной FMini-1, записанных самой прошивкой. Нажмите для прослушивания; нажмите ещё раз для остановки.", smp_play: "Слушать", smp_stop: "Стоп",
   },
   en: {
     nav_f: "Sound", nav_cm: "Chords", nav_s: "Screens", nav_ft: "Features", nav_ed: "Editor", nav_i: "Install",
-    sub: "An open firmware that turns the M-VAVE FM-1 into a monophonic and polyphonic synth. FMini-1 Pro uses Analog Circuit Modelling built from the Minimoog schematics, and adds Chord Mode, USB MIDI Host, and wireless Bluetooth LE MIDI.",
+    sub: "An open firmware that turns the M-VAVE FM-1 into a monophonic and polyphonic synth. Tercet uses Analog Circuit Modelling built from the Minimoog schematics, and adds Chord Mode, USB MIDI Host, and wireless Bluetooth LE MIDI.",
     chip_f: "Ladder filter", chip_p: "200 presets", chip_bt: "Bluetooth & USB MIDI Host",
     cta_install: "Install now", cta_try: "Try in browser", cta_screens: "See the screens",
     h_sound: "The sound", l_sound: "Each block of the Minimoog panel has its place on the 240 × 240 screen of the FM-1, with real knobs to play it for real. The sound engine is FMini-1's, by Guilherme Ruppert.",
@@ -702,7 +702,7 @@ const SITE = {
     f4t: "200 presets", f4d: "Twenty groups of ten: a showcase of styles, hard leads, soft leads, basses, pads and strings, brass, plucks, keys, atmospheres and sound effects.",
     f5t: "Chord mode, arpeggiator and sequencer", f5d: "Press HOME + ARP for Chord Mode with voicing and directional strum. Tap ARP for the arpeggiator (hold for HOLD), or record up to 64 notes in the sequencer (REC / PLAY).",
     f6t: "Effects per preset", f6d: "Reverb, delay, chorus and drive, each preset with its own combination, so basses, leads and pads live in very different spaces.",
-    h_screens: "The screens", l_screens: "The Lunar Console interface is drawn for the FM-1 screen with high-contrast dials, switches, and live filter and envelope graphs. Pick a page:",
+    h_screens: "The screens", l_screens: "The interface is drawn for the FM-1 screen with high-contrast dials, switches, and live filter and envelope graphs. Pick a page:",
     views: [
       { t: "CTRL · Controllers", d: "Master tune, glide, modulation amount and LFO speed (the LFO button).", l: ["Four knobs: TUNE, GLIDE, MOD MIX and LFO RATE", "Switches MOD OSC, MOD FLT, GLIDE and LFO SQR"] },
       { t: "OSC · Oscillator bank", d: "The three oscillators: octave range, waveform and detune for oscillators 2 and 3.", l: ["Ranges LO, 32', 16', 8', 4' and 2'", "Six waveforms, drawn in the boxes on the screen"] },
@@ -724,10 +724,10 @@ const SITE = {
     ],
     l_feat: "What this version adds, and what it gets from FMini-1.",
     g_added: "Added in this version", g_orig: "From FMini-1, by Guilherme Ruppert",
-    ft13t: "Lunar Console look", ft13d: "FMini-1's screens in a light, high-contrast colour scheme, on the device and on the web pages.",
+    ft13t: "A light look", ft13d: "FMini-1's screens in a light, high-contrast colour scheme, on the device and on the web pages.",
     by_a: "Based on", by_b: "by Guilherme Ruppert, with chord mode, USB MIDI host and Bluetooth MIDI added by Georgiy Mogelashvili.",
     e_org: "The original", h_org: "Built on FMini-1",
-    l_org: "FMini-1 Pro is a fork of FMini-1, the Minimoog firmware by Guilherme Ruppert. The sound engine, the presets, the effects, the sequencer, the arpeggiator and the design of the screens come from his project. FMini-1 Pro is maintained separately by Georgiy Mogelashvili and is not an official FMini-1 release.",
+    l_org: "Tercet is a fork of FMini-1, the Minimoog firmware by Guilherme Ruppert. The sound engine, the presets, the effects, the sequencer, the arpeggiator and the design of the screens come from his project. Tercet is maintained separately by Georgiy Mogelashvili and is not an official FMini-1 release. Until version 1.0.3 it was called FMini-1 Pro.",
     org_cr: "USB MIDI host and Bluetooth MIDI are adapted from open-source work:", org_site: "Visit FMini-1", org_src: "FMini-1 on GitHub",
     sup_o: "FMini-1, the original", sup_od: "By Guilherme Ruppert: the synth engine, the presets, the effects and the interface this firmware is built on.", sup_ob: "Support FMini-1 (Guilherme)",
     sup_f: "This fork's additions", sup_fd: "By Georgiy Mogelashvili: chord mode, USB MIDI host, Bluetooth MIDI and the maintenance of this version.", sup_fb: "Support this fork (Georgiy)",
@@ -742,7 +742,7 @@ const SITE = {
     ft6t: "64-note sequencer", ft6d: "Record up to 64 notes (REC) and play them back (PLAY).",
     ft7t: "Arpeggiator", ft7d: "One tap turns it on and off, holding it enables HOLD.",
     ft8t: "Web editor", ft8d: "Edit sounds and presets in the browser, connected to the FM-1 over USB-MIDI.",
-    ft9t: "Online emulator", ft9d: "Try FMini-1 Pro in your browser with nothing to install.",
+    ft9t: "Online emulator", ft9d: "Try Tercet in your browser with nothing to install.",
     h_install: "Install", l_install: "The installer runs right here, in the browser: it checks that the device is an FM-1 and writes the firmware over USB.",
     nav_man: "Manual",
     smp_h: "Samples of the first presets", smp_l: "Ten 10-second samples from the original FMini-1, rendered by the firmware itself, each with a short line that shows the sound. Press to listen; press again to stop.", smp_play: "Play", smp_stop: "Stop",
@@ -751,9 +751,9 @@ const SITE = {
 for (const l in SITE) Object.assign(TEXT[l], SITE[l]);
 const SITE2 = {
   ru: { announce: "Бесплатная прошивка с открытым исходным кодом для M-VAVE FM-1 — режим аккордов, USB MIDI Host и Bluetooth LE MIDI", e_sound: "Звук", h_sound: "Три осциллятора, фильтр ladder и плотный аналоговый звук", e_screens: "Экраны", h_screens: "Каждая страница — секция панели",
-        e_feat: "Возможности", h_feat: "Всё, что умеет FMini-1 Pro", e_install: "Установка", h_install: "Установите прямо из браузера" },
+        e_feat: "Возможности", h_feat: "Всё, что умеет Tercet", e_install: "Установка", h_install: "Установите прямо из браузера" },
   en: { announce: "Free, open-source firmware for the M-VAVE FM-1 — with Chord Mode, USB MIDI Host & Bluetooth LE MIDI", e_sound: "Sound", h_sound: "Three oscillators, a ladder filter and plenty of body", e_screens: "Screens", h_screens: "Every page, one section of the panel",
-        e_feat: "Features", h_feat: "Everything FMini-1 Pro does", e_install: "Install", h_install: "Install straight from the browser" },
+        e_feat: "Features", h_feat: "Everything Tercet does", e_install: "Install", h_install: "Install straight from the browser" },
 };
 for (const l in SITE2) Object.assign(TEXT[l], SITE2[l]);
 const SITE3 = {
@@ -763,8 +763,8 @@ const SITE3 = {
 for (const l in SITE3) Object.assign(TEXT[l], SITE3[l]);
 const SITE4 = {
   ru: {
-    nav_try: "Попробовать в браузере", nav_try_s: "Эмулятор", e_video: "Видео", h_video: "FMini-1 Pro в действии",
-    e_cm: "Добавлено в FMini-1 Pro", h_cm: "Режим аккордов — играйте сложные гармонии одной клавишей",
+    nav_try: "Попробовать в браузере", nav_try_s: "Эмулятор", e_video: "Видео", h_video: "Tercet в действии",
+    e_cm: "Добавлено в Tercet", h_cm: "Режим аккордов — играйте сложные гармонии одной клавишей",
     l_cm: "Нажмите HOME + ARP, чтобы превратить FM-1 в умный аккордовый инструмент. Удерживайте кнопки верхнего ряда и их комбинации, настраивайте гамму, войсинг и направление страма — все активные ноты наглядно подсвечены на экране.",
     cm_shots: [
       { i: "chord-maj7", t: "Аккорды одной кнопкой (Cmaj7)", d: "Зажмите любую кнопку верхнего ряда (MAJ, MIN, 7, M7, m7, SUS) и нажмите клавишу. Тоника выделяется красным, а остальные ступени аккорда — синим." },
@@ -781,11 +781,11 @@ const SITE4 = {
     cm_u3t: "Арпеджио из 6-нотных аккордов", cm_u3d: "Включите ARP и HOLD прямо поверх режима аккордов: арпеджиатор удерживает до 32 нот, освобождая обе руки для фильтра ladder и эффектов.",
     cm_u4t: "Сохранение в пресетах и запись в SEQ", cm_u4d: "Тональность, гамма, войсинг, страм и его направление сохраняются в пользовательских пресетах, а SEQ REC записывает аккорд как последовательность нот.",
     cm_man: "Полная таблица аккордов в инструкции →",
-    cr_made: "FMini-1 Pro создан Георгием Могелашвили (@glamcoder) на основе FMini-1 от Guilherme Ruppert и проекта", cr_made2: " от Leo Kuroshita (Hügelton Instruments).", cr_moog: "Minimoog является зарегистрированной торговой маркой Moog Music Inc. и inMusic MMI Acquisition. Авторы проекта не связаны с этими компаниями, но уважают их инструменты и наследие Minimoog.", cr_ai: "Примечание об ИИ: этот проект разрабатывался с использованием Claude (Anthropic) и Codex (OpenAI)."
+    cr_made: "Tercet создан Георгием Могелашвили (@glamcoder) на основе FMini-1 от Guilherme Ruppert и проекта", cr_made2: " от Leo Kuroshita (Hügelton Instruments).", cr_moog: "Minimoog является зарегистрированной торговой маркой Moog Music Inc. и inMusic MMI Acquisition. Авторы проекта не связаны с этими компаниями, но уважают их инструменты и наследие Minimoog.", cr_ai: "Примечание об ИИ: этот проект разрабатывался с использованием Claude (Anthropic) и Codex (OpenAI)."
   },
   en: {
-    nav_try: "Try in browser", nav_try_s: "Try", e_video: "Video", h_video: "See FMini-1 Pro in action",
-    e_cm: "Added in FMini-1 Pro", h_cm: "Chord Mode — play rich harmonies with one finger",
+    nav_try: "Try in browser", nav_try_s: "Try", e_video: "Video", h_video: "See Tercet in action",
+    e_cm: "Added in Tercet", h_cm: "Chord Mode — play rich harmonies with one finger",
     l_cm: "Press HOME + ARP to turn the FM-1 into a dedicated chord instrument. Hold upper-row chord buttons or combinations, dial in key, scale, voicing and directional strum, and see every active note on the high-contrast key strip.",
     cm_shots: [
       { i: "chord-maj7", t: "One-button chords (Cmaj7)", d: "Hold any upper-row button (MAJ, MIN, 7, M7, m7, SUS) and press a key. The pressed root lights in vermilion red while the chord tones light in cobalt blue." },
@@ -802,7 +802,7 @@ const SITE4 = {
     cm_u3t: "Hands-free chord arpeggios", cm_u3d: "Combine Chord Mode with ARP and HOLD (up to 32 held notes) to drive evolving arpeggiated progressions while you shape the ladder filter and FX.",
     cm_u4t: "Saved per preset & SEQ recording", cm_u4d: "Key, scale, voicing, strum speed and strum direction are stored with your user presets, and SEQ REC captures chords as successive notes in the 64-step sequencer.",
     cm_man: "Full chord combinations table in the manual →",
-    cr_made: "FMini-1 Pro is by Georgiy Mogelashvili (@glamcoder), based on FMini-1 by Guilherme Ruppert and the", cr_made2: " project by Leo Kuroshita (Hügelton Instruments).", cr_moog: "Minimoog is a registered trademark of Moog Music Inc. and inMusic MMI Acquisition. The authors of this project have no affiliation with these companies, but they are proud customers of their products and grateful for the legacy of the Minimoog.", cr_ai: "AI disclaimer: this project was developed with the assistance of Claude, an AI model by Anthropic."
+    cr_made: "Tercet is by Georgiy Mogelashvili (@glamcoder), based on FMini-1 by Guilherme Ruppert and the", cr_made2: " project by Leo Kuroshita (Hügelton Instruments).", cr_moog: "Minimoog is a registered trademark of Moog Music Inc. and inMusic MMI Acquisition. The authors of this project have no affiliation with these companies, but they are proud customers of their products and grateful for the legacy of the Minimoog.", cr_ai: "AI disclaimer: this project was developed with the assistance of Claude, an AI model by Anthropic."
   },
 };
 for (const l in SITE4) Object.assign(TEXT[l], SITE4[l]);

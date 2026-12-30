@@ -1634,7 +1634,7 @@ function samplesMatch() {
 
 /* ------------------------------------------------------- packages: JS == Python --- */
 async function packages() {
-  const pkg = readdirSync(join(FW_ROOT, "build")).filter(f => /^fmini-1-pro-fm1-.*\.fwsc$/.test(f)).map(f => join(FW_ROOT, "build", f))[0];
+  const pkg = readdirSync(join(FW_ROOT, "build")).filter(f => /^tercet-fm1-.*\.fwsc$/.test(f)).map(f => join(FW_ROOT, "build", f))[0];
   if (!existsSync(pkg)) {
     console.log("packages: skipped (run ./build.sh first)");
     return;
@@ -1720,7 +1720,8 @@ async function updater() {
     `fm1ota.js: install: running firmware -> loader -> Felucca (${dev.served} reads)`);
 
   /* the USB names the firmware has had: the update loader ("FMini-1 Update" since v1.4.29) must be found by its name too */
-  for (const [run, ota] of [["FMini-1", "FMini-1 Update"], ["Felucca", "FMini-1 Update"], ["FM-1", "Felucca Update"]]) {
+  for (const [run, ota] of [["FMini-1", "FMini-1 Update"], ["Felucca", "FMini-1 Update"], ["FM-1", "Felucca Update"],
+                            ["FMini-1 Pro (FM-1)", "Tercet (FM-1) Update"], ["Tercet (FM-1)", "Tercet (FM-1) Update"]]) {
     const dn = new FakeFM1(image, { run, ota });
     dn.boot("FM-1_015", run);
     const gn = await new Updater(dn.access).install(image, "FM-1_900").then((v) => v, (x) => x.code || String(x));

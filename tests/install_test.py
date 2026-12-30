@@ -6,7 +6,7 @@ The fake device is the one in web/test_web.mjs: identity on the handshake,
 then "device asks, host answers" reads of the logical image. Run from the repo root:
   python3 tests/install_test.py
 Also checks logical_image/product_of against web/fm1pkg.js (needs node and
-build/fmini-1-pro-fm1-<version>.fwsc, skipped otherwise) and tests the variable interleave count."""
+build/tercet-fm1-<version>.fwsc, skipped otherwise) and tests the variable interleave count."""
 import io
 import queue
 import shutil
@@ -302,9 +302,9 @@ def errors():
 
 
 def against_js():
-    clean = next(iter(sorted((ROOT / "build").glob("fmini-1-pro-fm1-*.fwsc"))), ROOT / "build/none.fwsc")
+    clean = next(iter(sorted((ROOT / "build").glob("tercet-fm1-*.fwsc"))), ROOT / "build/none.fwsc")
     if not shutil.which("node") or not clean.exists():
-        print("logical image vs fm1pkg.js: skipped (needs node and build/fmini-1-pro-fm1-*.fwsc)")
+        print("logical image vs fm1pkg.js: skipped (needs node and build/tercet-fm1-*.fwsc)")
         return
     js = ("import { logicalImage, productOf } from %r; import { readFileSync } from 'node:fs';"
           "const p = readFileSync(process.argv[1]); process.stderr.write(productOf(p));"
@@ -366,7 +366,7 @@ ok(I.same_model("FM-1_015", "FM-1_900")
    and not I.same_model("ota-XY-9_900", "FM-1_900")
    and not I.same_model("ota-XY-9_900", "XY-9_900"),
    "model checks identify FM-1 across legacy and Pro identities and reject unknowns")
-ok(all(I.PORT_RE.search(n) for n in ("FM-1", "Felucca", "Felucca Update", "FMini-1 Pro Update"))
+ok(all(I.PORT_RE.search(n) for n in ("FM-1", "Felucca", "Felucca Update", "FMini-1 Pro Update", "Tercet (FM-1)", "Tercet (FM-1) Update"))
    and not I.PORT_RE.search("IAC Driver Bus 1"),
    "stock, legacy and Pro FM-1 ports are probed")
 

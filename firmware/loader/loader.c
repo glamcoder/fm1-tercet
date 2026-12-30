@@ -2,8 +2,8 @@
  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
 /* Felucca update loader (device side). Runs from RAM, started by the SPL from
  * an update record, with interrupts off: USB is polled from the main loop.
- * It is a USB-MIDI device "FMini-1 Pro Update" (1209:0002) that answers the
- * M-UPGRADE update protocol with its Pro model identity (hosts look for "ota-"), and
+ * It is a USB-MIDI device "Tercet (FM-1) Update" (1209:0002) that answers the
+ * M-UPGRADE update protocol with its own package identity (hosts look for "ota-"), and
  * writes the app area only (ldr_core.c). The UBOOT soft key works here too.
  * Single compilation unit. */
 #include <stdint.h>

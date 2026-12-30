@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emulator saves · FMini-1 Pro</title>
+<title>Emulator saves · Tercet</title>
 <style>
   body { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; background: #ebe8dd; color: #222522; font: 1rem/1.6 system-ui, sans-serif; }
   button { margin: .25rem .4rem .25rem 0; padding: .5rem .75rem; font: inherit; }
@@ -46,7 +46,7 @@
       const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = "fmini-1-pro-" + model + "-emulator-save.json";
+      link.download = "tercet-" + model + "-emulator-save.json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       show("Save exported.");

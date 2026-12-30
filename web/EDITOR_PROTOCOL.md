@@ -1032,7 +1032,7 @@ used (the rest are 0): ranges, waves, the detune of OSC 2 / 3, the mixer levels,
 and the kept GLIDE time. The eight EDIT values (cutoff, emphasis, contour, ...) are track parameters (`P_E0..P_E7`) and
 travel with `GET` / `SET`; the patch has no other command. `INFO` ends with `47 01 32` when the firmware has these two
 commands (the editor reads the last three bytes; older firmware ends with `45 01 5`). Source: `firmware/src/editor_fmini.c`,
-tests `tests/editor_test.c` (fmini_patches) and `web/test_editor_fmini.py` (the page against the real handler).
+tests `tests/editor_test.c` (fmini_patches) and `web/test_editor_tercet.py` (the page against the real handler).
 
 | cmd | Request args | Reply args |
 | --- | --- | --- |
@@ -1088,7 +1088,7 @@ different on 1.7.0: set CUTOFF and EMPHASIS again. The factory bank was converte
 tells when a firmware cut the list ("update available"). It also writes one round at a time: a drag made one request per change,
 the device takes requests between its screen redraws, and the queue behind it kept the device following old positions for
 seconds after the mouse stopped; now a round carries every control changed so far with its latest value
-(`web/test_editor_fmini.py` drags for 2 s against a device that answers in 70 ms: the last value arrives in about one round trip).
+(`web/test_editor_tercet.py` drags for 2 s against a device that answers in 70 ms: the last value arrives in about one round trip).
 
 **1.7.3 (no new command, INFO unchanged, nothing stored changes meaning):** on FMINI the velocity of a note is loudness only. Before,
 a note-on above 110 (a key, MIDI, an arp or a step accented at 127: `STEP_GET` flags bit 0) also added the loudness contour to
@@ -1108,7 +1108,7 @@ meaning. It was linear, 127 = 5 octaves of cutoff at a full contour; it now foll
 further: 2 octaves (51 before) become about 2.4, 5 octaves (127) become 6.3. There is no migration; the factory bank, written
 in octaves (`co()` in `tools/gen_fmini_presets.py`), was regenerated and sweeps as before.
 
-The web editor for it is `web/editor_fmini.html` (published at `editor/` on the FMini-1 site).
+The web editor for it is `web/editor_tercet.html` (published at `editor/` on the site).
 
 ## Tagged device preferences v1
 
@@ -1376,6 +1376,6 @@ the presets written before it stay. The question's default is NO, so a restore i
 The test bridge (`tests/editor_bridge.c`) answers the question itself when `FM_RESTORE_ANSWER` is set (`yes` or `no`): it is a
 test hook, not a device behaviour.
 
-### FMini-1 Pro family
+### Tercet family (FMini-1 Pro until 1.0.3)
 
-The INFO reply inserts `0x4A, 1, 1` immediately before the final eleven bytes beginning with `0x49`. The existing version, patch capability and octave fields retain their offsets from the end. The Pro editor uses this family marker before comparing the Pro version against its current release.
+The INFO reply inserts `0x4A, 1, 1` immediately before the final eleven bytes beginning with `0x49`. The existing version, patch capability and octave fields retain their offsets from the end. The Tercet editor uses this family marker before comparing the version against its current release.

@@ -1,10 +1,11 @@
 {
-  "what": "A fork of FMini-1 by Guilherme Ruppert (github.com/ruppert/fmini-1), the Minimoog Model D emulation for the M-VAVE FM-1, with chord mode, USB MIDI host and Bluetooth LE MIDI added.",
+  "displayname": "Tercet",
+  "what": "A fork of FMini-1 by Guilherme Ruppert, the Minimoog Model D emulation for the M-VAVE FM-1, with chord mode, USB MIDI host and Bluetooth LE MIDI added.",
   "author": "Georgiy Mogelashvili",
   "kinds": ["synth"],
-  "play": "https://fmini1-pro.glamcoder.org/emu/",
-  "editor": "https://fmini1-pro.glamcoder.org/editor/",
-  "image": "assets/fmini-splash.png",
+  "play": "https://tercet.glamcoder.org/emu/",
+  "editor": "https://tercet.glamcoder.org/editor/",
+  "image": "assets/tercet-splash.png",
   "color": "#E04632",
   "sounds": "from FMini-1 by Guilherme Ruppert (GPL-3.0): ten preset demo MP3s in docs/sounds; the firmware itself is all synthesised",
   "verify": "hub-53636965"

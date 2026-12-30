@@ -25,7 +25,7 @@
 
 #define BLE_API static
 #define BLE_CENTRAL 1                   /* level 1: connecting out with pairing (ble/ble_cfg.h) */
-#define BLE_ADVERTISE 0                 /* central only (ble/ble_cfg.h, an FMini-1 switch) */
+#define BLE_ADVERTISE 0                 /* central only (ble/ble_cfg.h, a Tercet switch) */
 #define BLE_LL_MAX_OCTETS 27u           /* no data length extension: the stock firmware's 27 octets, plenty for MIDI
                                          * (and the driver's 8-bit total length wraps on 250..251 encrypted octets) */
 #ifndef BLE_BIG
@@ -212,7 +212,7 @@ static int ble_radio_start(void)
     if (ble_up)
         return 1;
 #if FELUCCA_CPU2
-    if (fm1_c1_on) {                     /* (Optimist holds core 1 while the radio's program runs; FMini-1 cannot start
+    if (fm1_c1_on) {                     /* (Optimist holds core 1 while the radio's program runs; Tercet cannot start
                                           * it again after boot, and its own UI never turns it on: refused) */
         ble_cpu2 = 1;
         return 0;

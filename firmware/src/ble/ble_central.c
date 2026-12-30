@@ -145,9 +145,9 @@ static int bcen_secure(uint8_t code)
     if (bcen.pairing)
         return 1;
     if (bcen.encrypted) {
-        if ((code == 0x05u || (!code && bcen.mitm)) && !bcen.auth && !bcen.repair) {   /* (FMini-1: a Security Request
+        if ((code == 0x05u || (!code && bcen.mitm)) && !bcen.auth && !bcen.repair) {   /* (Tercet: a Security Request
                                                            * asking for MITM on this link starts the repair too: with
-                                                           * discovery done no ATT error would come) */   /* (FMini-1: not !mitm too: a Security Request asking for
+                                                           * discovery done no ATT error would come) */   /* (Tercet: not !mitm too: a Security Request asking for
                                                            * MITM set it, and the unauthenticated key still needs this) */
             bcen.mitm = 1;
             bcen.repair = 1;
@@ -220,7 +220,7 @@ static void ble_central_encrypted(void)        /* encrypted with the bond's LTK 
     if (bcen.pairing)
         return;
     if (bcen.mitm && !bcen.auth && bcen_secure(0))
-        return;                                /* (FMini-1: a Security Request for MITM came while this bond was being
+        return;                                /* (Tercet: a Security Request for MITM came while this bond was being
                                                 * used: the passkey repair now, not GATT with an unauthenticated key) */
     ble_gattc_retry();
 }

@@ -112,7 +112,7 @@ static void ble_app_central_keys(const struct ble_keys *k) { (void)k; }
 #define MIDI_EVT 300u                   /* the app's note (after the Mac's discovery, and its pairing) */
 
 enum { C_WAITS, C_MAC, C_SILENT };      /* the central: answers our FEATURE_REQ / asks first (blell8) / never answers */
-enum { O_QUIRK = 1, O_LOSS = 2, O_OLDPOL = 4, O_ERRRX = 8 };   /* run options (O_ERRRX: FMini-1, only errored receptions from event 100) */
+enum { O_QUIRK = 1, O_LOSS = 2, O_OLDPOL = 4, O_ERRRX = 8 };   /* run options (O_ERRRX: Tercet, only errored receptions from event 100) */
 
 static struct {
     int kind, opt;                      /* C_*, O_* */
