@@ -4,11 +4,11 @@ Thanks for helping! To keep things easy to follow, please use the right place:
 
 | What | Where |
 |---|---|
-| A bug you can reproduce | [Issues](https://github.com/glamcoder/tercet/issues/new/choose): one issue per bug |
-| A feature idea or request | [Discussions › Ideas](https://github.com/glamcoder/tercet/discussions/categories/ideas) (no promise it will be added) |
-| How to use it, or how something works | [Discussions › Q&A](https://github.com/glamcoder/tercet/discussions/categories/q-a) |
-| Forks, mods, music, demos | [Discussions › Show and tell](https://github.com/glamcoder/tercet/discussions/categories/show-and-tell) |
-| Anything else | [Discussions › General](https://github.com/glamcoder/tercet/discussions/categories/general) |
+| A bug you can reproduce | [Issues](https://github.com/glamcoder/fm1-tercet/issues/new/choose): one issue per bug |
+| A feature idea or request | [Discussions › Ideas](https://github.com/glamcoder/fm1-tercet/discussions/categories/ideas) (no promise it will be added) |
+| How to use it, or how something works | [Discussions › Q&A](https://github.com/glamcoder/fm1-tercet/discussions/categories/q-a) |
+| Forks, mods, music, demos | [Discussions › Show and tell](https://github.com/glamcoder/fm1-tercet/discussions/categories/show-and-tell) |
+| Anything else | [Discussions › General](https://github.com/glamcoder/fm1-tercet/discussions/categories/general) |
 
 Feature requests posted as issues will be moved to Discussions or closed.
 
