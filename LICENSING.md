@@ -1,10 +1,10 @@
 
-# FMini-1 Pro licensing
+# Tercet licensing
 
-Georgiy Mogelashvili (@glamcoder) modified FMini-1 for FMini-1 Pro in December 2026.
+Georgiy Mogelashvili (@glamcoder) modified FMini-1 for Tercet (called FMini-1 Pro until version 1.0.3) in December 2026.
 See [Credits](CREDITS.md) for the lineage and component authorship.
 
-FMini-1 Pro is free software, licensed under the GNU General Public License, version 3 only
+Tercet is free software, licensed under the GNU General Public License, version 3 only
 (`GPL-3.0-only`, full text in `LICENSE`). That covers the code and its own assets. A few
 bundled or ported parts keep their own licences; they are listed below, and their licence
 texts are in `LICENSES/`.
@@ -35,7 +35,7 @@ Hügelton Instruments' own work and live in their own repository, Felucca-Engine
 `LICENSES/MIT-Felucca-Engines.txt`). The firmware built with them is GPL-3.0-only as a whole.
 Felucca's complete source includes that submodule: clone with `--recurse-submodules`, and
 give it along with the rest when you share the source. Each release also offers
-`fmini-1-pro-X.Y.Z-source.tar.gz`, the whole source with the submodule's files in it (GitHub's
+`tercet-X.Y.Z-source.tar.gz`, the whole source with the submodule's files in it (GitHub's
 own source archives leave the submodule empty).
 
 You may use, study, change and share Felucca under the GPL. If you distribute Felucca, or
@@ -67,9 +67,9 @@ All by Hügelton Instruments (Leo Kuroshita), in this tree:
 | klattsch by Tony Gies (<https://github.com/tgies/klattsch>): design reference for the VOICE engine; no code copied. Formant data from Klatt (1980) / Hillenbrand et al. (1995) | MIT (klattsch) | credit only |
 | X0X by charlesvestal (<https://github.com/charlesvestal/fm1-x0x>), a Felucca fork: the design of the browser emulator (the worklet, the device clock driven by its audio, the exports); its files credit it in their headers | GPL-3.0 | `web/emu/` |
 | The second core: its start, mailbox and guards from X0X by charlesvestal (<https://github.com/charlesvestal/fm1-x0x>, with the dual-core findings of Melodee by keremimo, <https://github.com/keremimo/melodee>); its audio split, measurements and hardening after Jangada by zednaked (<https://github.com/zednaked/jangada>); each credited in its files | GPL-3.0 | `firmware/hal/fm1_cpu1.{h,S}`, `firmware/src/fx.c`, `tests/c1_host.h`, `tests/dualcore_test.c` |
-| The USB MIDI host from Melodee by Kerem Kilic (keremimo) with recursivefieldinstruments' enumeration, hub handling, input, descriptor parser and SIE / bus tests (<https://github.com/keremimo/melodee>, at `73b54d4946c945a17b28bd99462dbaa07afecca2`), adapted for FMini-1 ([USB_HOST.md](USB_HOST.md)); each credited in its files | GPL-3.0-only | `firmware/src/usb_host.c`, `firmware/src/usb_host_desc.h`, the host part of `firmware/hal/fm1_usb.h`, `tests/usb_host_test.c` |
-| The Bluetooth LE stack and the FM-1 radio driver from Optimist by w0ts (<https://github.com/w0ts/optimist>, at `517d1de2136f2b426257b8154dc39b7dd425068c`), offered there as GPL-3.0-only OR MPL-2.0 and taken here under GPL-3.0-only, with two FMini-1 switches ([BLUETOOTH.md](BLUETOOTH.md)); `midi_ble.c` after Optimist's GPL-3.0-only `io/midi/midi_ble.c`, `ble_devices.c`, `ble_connect.c` | GPL-3.0-only | `firmware/src/ble/`, `firmware/hal/fm1_ble.h`, `firmware/hal/fm1_ble_rf.h`, `firmware/src/midi_ble.c`, `tests/ble_*`, `tests/ble_fake/` |
-| The BLE radio's start-up values, captured by Optimist from M-VAVE's stock FM-1 V15 firmware (Copyright (c) 2026 Zhuhai Shengke / M-VAVE, published under Apache-2.0 as `sdk/firmware/FM-1_015.fwsc` in <https://github.com/m-vave/fm1_open>): JieLi's radio start-up for the AC791N / WL82 (JieLi AC79 AIoT SDK, Apache-2.0); data, not FMini-1's or Optimist's work | Apache-2.0 | `firmware/hal/ble_rf_tables_v15.h`, `LICENSES/Apache-2.0.txt` |
+| The USB MIDI host from Melodee by Kerem Kilic (keremimo) with recursivefieldinstruments' enumeration, hub handling, input, descriptor parser and SIE / bus tests (<https://github.com/keremimo/melodee>, at `73b54d4946c945a17b28bd99462dbaa07afecca2`), adapted for Tercet ([USB_HOST.md](USB_HOST.md)); each credited in its files | GPL-3.0-only | `firmware/src/usb_host.c`, `firmware/src/usb_host_desc.h`, the host part of `firmware/hal/fm1_usb.h`, `tests/usb_host_test.c` |
+| The Bluetooth LE stack and the FM-1 radio driver from Optimist by w0ts (<https://github.com/w0ts/optimist>, at `517d1de2136f2b426257b8154dc39b7dd425068c`), offered there as GPL-3.0-only OR MPL-2.0 and taken here under GPL-3.0-only, with two Tercet switches ([BLUETOOTH.md](BLUETOOTH.md)); `midi_ble.c` after Optimist's GPL-3.0-only `io/midi/midi_ble.c`, `ble_devices.c`, `ble_connect.c` | GPL-3.0-only | `firmware/src/ble/`, `firmware/hal/fm1_ble.h`, `firmware/hal/fm1_ble_rf.h`, `firmware/src/midi_ble.c`, `tests/ble_*`, `tests/ble_fake/` |
+| The BLE radio's start-up values, captured by Optimist from M-VAVE's stock FM-1 V15 firmware (Copyright (c) 2026 Zhuhai Shengke / M-VAVE, published under Apache-2.0 as `sdk/firmware/FM-1_015.fwsc` in <https://github.com/m-vave/fm1_open>): JieLi's radio start-up for the AC791N / WL82 (JieLi AC79 AIoT SDK, Apache-2.0); data, not Tercet's or Optimist's work | Apache-2.0 | `firmware/hal/ble_rf_tables_v15.h`, `LICENSES/Apache-2.0.txt` |
 | DotGothic16 font by The DotGothic16 Project Authors (<https://github.com/fontworks-fonts/DotGothic16>): the browser emulator's knob labels, served with its page (cut to printable ASCII; the font declares no Reserved Font Name) | SIL OFL 1.1 | `web/emu/fonts/DotGothic16-subset.woff`, `LICENSES/OFL-DotGothic16.txt` (also `web/emu/fonts/OFL.txt`) |
 | JieLi AC79 SDK by JieLi Technology: three of its files go into every `.fwsc` package (below); none are in this tree | Apache-2.0 | `LICENSES/Apache-2.0.txt` |
 

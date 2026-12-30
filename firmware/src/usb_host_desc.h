@@ -2,8 +2,8 @@
 /* Copyright (C) 2026 Kerem Kilic (Ellic Studio)
  * Retains USB host descriptor parsing contributed by recursivefieldinstruments (2026).
  * From Melodee (https://github.com/keremimo/melodee, firmware/src/usb_host_desc.h at
- * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. FMini-1 adds uh_str_ascii. */
-/* USB host: what FMini-1 reads from an attached device, with no register access (usb_host.c uses it; the host
+ * 73b54d4946c945a17b28bd99462dbaa07afecca2), GPL-3.0-only there and here. Tercet adds uh_str_ascii. */
+/* USB host: what Tercet reads from an attached device, with no register access (usb_host.c uses it; the host
  * tests include it alone).
  *   uh_desc_feed    a configuration descriptor, fed as it arrives -> the first MIDI 1.0 streaming alternate
  *                   setting with usable IN and/or OUT endpoints (an output-only synth is usable too)

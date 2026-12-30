@@ -1,7 +1,11 @@
-# FMini-1 Pro
+# Tercet
 
 <p align="center">
-  <img src="assets/readme/banner.png" alt="FMini-1 Pro" width="100%">
+  <img src="assets/readme/banner.png" alt="Tercet" width="100%">
+</p>
+
+<p align="center">
+  <b>A fork of <a href="https://github.com/ruppert/fmini-1">FMini-1</a> by Guilherme Ruppert</b>, with chord mode, USB MIDI host and Bluetooth MIDI added by Georgiy Mogelashvili.
 </p>
 
 <p align="center">
@@ -9,8 +13,20 @@
 </p>
 
 <p align="center">
-  <a href="https://fmini1-pro.glamcoder.org/emu/">🎹 Try FMini-1 Pro in your browser</a> · <a href="https://fmini1-pro.glamcoder.org/editor/">🎛 Patch editor</a>
+  <a href="https://tercet.glamcoder.org/emu/">🎹 Try Tercet in your browser</a> · <a href="https://tercet.glamcoder.org/editor/">🎛 Patch editor</a>
 </p>
+
+## What comes from where
+
+| From [FMini-1](https://github.com/ruppert/fmini-1), by Guilherme Ruppert | Added in this fork, by Georgiy Mogelashvili |
+| --- | --- |
+| The Minimoog-style sound engine and ladder filter | [Chord mode](#3-chord-mode-fm-1) |
+| The 200 factory presets | [USB MIDI host](USB_HOST.md), adapted from [Melodee](https://github.com/keremimo/melodee) |
+| The effects, the sequencer and the arpeggiator | [Bluetooth LE MIDI](BLUETOOTH.md), adapted from [Optimist](https://github.com/w0ts/optimist) |
+| The screens and their controls, the web installer, the editor and the emulator | A light colour scheme |
+
+This project is maintained separately and is not an official FMini-1 release. Until version 1.0.3 it was called FMini-1 Pro. For the original, see the
+[FMini-1 site](https://ruppert.github.io/fmini-1/) and [repository](https://github.com/ruppert/fmini-1).
 
 ## 1. Screenshots
 
@@ -30,9 +46,9 @@
 
 ## 2. Installation
 
-See the [1.0.0 release notes](docs/release-1.0.0.md) for the package names and upgrade information.
+Coming from FMini-1 Pro? See the [1.0.4 release notes](docs/release-1.0.4.md): the update keeps your presets and settings.
 
-Official site: <https://fmini1-pro.glamcoder.org/> (with Web Installer)
+Official site: <https://tercet.glamcoder.org/> (with Web Installer)
 
 Supports the new FM-1 versions (with the UC25HQ80 flash chip).
 
@@ -54,8 +70,13 @@ plays back as successive notes. See the [FM-1 manual](docs/manual/fm1/index.html
 
 ## 4. Credits
 
-FMini-1 Pro is authored and maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder). It builds on [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1) and [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca). See [Credits](CREDITS.md) and [Licensing](LICENSING.md).
+Tercet is a fork of [FMini-1 by Guilherme Ruppert](https://github.com/ruppert/fmini-1), maintained by [Georgiy Mogelashvili (@glamcoder)](https://github.com/glamcoder). FMini-1 is based on [Felucca by Leo Kuroshita and Hügelton Instruments](https://github.com/hugelton/Felucca). See [Credits](CREDITS.md) and [Licensing](LICENSING.md).
+
+## 5. Support
+
+- [Support FMini-1, the original project (Guilherme Ruppert)](https://ko-fi.com/ruppert)
+- [Support this fork's additions (Georgiy Mogelashvili)](https://ko-fi.com/glamcoder)
 
 **AI disclaimer:** this project was developed with the assistance of [Claude](https://claude.ai), an AI model by Anthropic.
 
-<p align="center"><sub>Based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita · <a href="LICENSE">GPL-3.0-only</a></sub></p>
+<p align="center"><sub>Based on <a href="https://github.com/ruppert/fmini-1">FMini-1</a> by Guilherme Ruppert and <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita · <a href="LICENSE">GPL-3.0-only</a></sub></p>

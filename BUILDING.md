@@ -1,12 +1,12 @@
-# Building FMini-1 Pro
+# Building Tercet
 
 The build makes three files in `build/`:
 
 | File | What |
 | --- | --- |
-| `fmini-1-pro-fm1-<version>.bin` | the firmware app |
+| `tercet-fm1-<version>.bin` | the firmware app |
 | `loader/ota.bin` | the update loader |
-| `fmini-1-pro-fm1-<version>.fwsc` | the installable package (app + loader) |
+| `tercet-fm1-<version>.fwsc` | the installable package (app + loader) |
 
 ## Get the source
 
@@ -14,11 +14,11 @@ Five engines are in a git submodule (`firmware/engines/`, [Felucca-Engines](http
 MIT), so clone with `--recurse-submodules`:
 
 ```
-git clone --recurse-submodules https://github.com/glamcoder/fmini-1-pro.git
+git clone --recurse-submodules https://github.com/glamcoder/tercet.git
 ```
 
 In a clone made without it, run `git submodule update --init` once. GitHub's "Download ZIP" and the source archives
-it adds to a release leave `firmware/engines/` empty; each release also has `fmini-1-pro-X.Y.Z-source.tar.gz`, the whole
+it adds to a release leave `firmware/engines/` empty; each release also has `tercet-X.Y.Z-source.tar.gz`, the whole
 source with the submodule's files in it. The build stops with "firmware/engines is empty" when they are missing.
 
 ## Prerequisites (macOS)
@@ -57,7 +57,7 @@ On Linux x86-64 the toolchain runs natively and Docker is not needed.
 (`~/.jieli/toolchain`, `~/fw-AC79_AIoT_SDK`).
 
 `./build.sh --release 1.0.0` builds the FM-1 release under `build/release-1.0.0/`. The
-Hardware transport identity is `FM-1_69770100` so FMini-1 Pro has its own FM-1 package identity. The app and installer display `v1.0.0`.
+Hardware transport identity is `FM-1_69770100` so Tercet has its own FM-1 package identity. The app and installer display the version in `firmware/src/core.h`.
 The release folder holds the package, application binary, checksums and licensing files.
 
 Build options (environment, `0` or `1`; defaults in `firmware/src/felucca.c`, `core.h` and `icons.c`):
@@ -96,7 +96,7 @@ keeps the flash's storage sectors (projects, user presets, settings) in the brow
 MIDI out, the editor, updates), TRS MIDI and the user sample slots. A build of it is on the site:
 <https://hugelton.github.io/Felucca/webapp/try/>.
 
-FMini-1 Pro's browser build (`docs/emu/`, linked from the site; firmware = `FELUCCA_FMINI_ONLY`) needs no Emscripten:
+Tercet's browser build (`docs/emu/`, linked from the site; firmware = `FELUCCA_FMINI_ONLY`) needs no Emscripten:
 `WASI_SDK=/path/to/wasi-sdk web/emu/build_wasi.sh` compiles the same `felucca_web.c` with wasi-sdk
 (`web/emu/wasi_shim/` stubs the few POSIX headers) into an import-free reactor module.
 
@@ -132,7 +132,7 @@ Use the web installer in Chrome or Edge:
 From the command line (needs `pip3 install mido python-rtmidi`):
 
 ```
-python3 tools/fm1_install.py build/fmini-1-pro-fm1-<version>.fwsc
+python3 tools/fm1_install.py build/tercet-fm1-<version>.fwsc
 python3 tools/fm1_install.py --info          # identity of the connected FM-1
 ```
 
@@ -140,14 +140,14 @@ Or, to install your own build from the web installer, make a local copy of the s
 (Web MIDI needs a secure context):
 
 ```
-sh web/stage_pro_site.sh /tmp/fmini-1-pro-site
-python3 -m http.server 8000 --directory /tmp/fmini-1-pro-site
+sh web/stage_site.sh /tmp/tercet-site
+python3 -m http.server 8000 --directory /tmp/tercet-site
 # open http://localhost:8000/
 ```
 
 Installing firmware is at your own risk. If an install fails and the FM-1 no longer
 starts, recovery needs [FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter).
 
-The Pro staging command expects the FM-1 firmware package and the browser emulator build. Regenerate the Lunar Console art and support code with `python3 tools/gen_lunar_art.py` (Pillow and qrcode), then run `python3 tools/gen_splash.py`.
+The staging command expects the FM-1 firmware package and the browser emulator build. Regenerate the brand art and support code with `python3 tools/gen_brand_art.py` (Pillow and qrcode), then run `python3 tools/gen_splash.py`.
 
-Before redirecting the old domain, serve `web/emulator_saves.html` at `/emulator-saves/` there so users can export their local data. The same path on the Pro website imports those files. DNS and redirects alone cannot move browser storage.
+Before redirecting the old domain, serve `web/emulator_saves.html` at `/emulator-saves/` there so users can export their local data. The same path on the new website imports those files. DNS and redirects alone cannot move browser storage.

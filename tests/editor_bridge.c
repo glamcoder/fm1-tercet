@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * The firmware's real editor handler behind stdin / stdout, for web/test_editor_fmini.py: each input line is the hex of a
+ * The firmware's real editor handler behind stdin / stdout, for web/test_editor_tercet.py: each input line is the hex of a
  * SysEx request (F0 .. F7); the answer is the hex of the reply frame (or an empty line when there is none).
  * Track 1 is an FMINI track on its first factory patch, as on an FMini-1. */
 #define EDITOR_TEST_NO_MAIN 1

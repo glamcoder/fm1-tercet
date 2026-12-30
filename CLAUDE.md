@@ -1,8 +1,9 @@
 # CLAUDE.md
 
-FMini-1 Pro: Minimoog-style firmware for the M-VAVE FM-1 (a fork of [Felucca](https://github.com/hugelton/Felucca), GPL-3.0-only,
-by Leo Kuroshita). Author of the fork: Guilherme Ruppert. Repository: <https://github.com/glamcoder/fmini-1-pro>. Site, installer,
-patch editor and browser emulator: <https://fmini1-pro.glamcoder.org/>.
+Tercet: Minimoog-style firmware for the M-VAVE FM-1 (a fork of [Felucca](https://github.com/hugelton/Felucca), GPL-3.0-only,
+by Leo Kuroshita, through [FMini-1](https://github.com/ruppert/fmini-1) by Guilherme Ruppert, the project this one is a fork of).
+Maintained by Georgiy Mogelashvili (@glamcoder). Called FMini-1 Pro until 1.0.3. Repository: <https://github.com/glamcoder/tercet>. Site, installer,
+patch editor and browser emulator: <https://tercet.glamcoder.org/>.
 
 The long guide is [DEVELOPING.md](DEVELOPING.md) (architecture, the filter, presets, editor, tests, release, and how to start a
 new firmware from this base). Read it before changing the engine, the UI or the tests. [BUILDING.md](BUILDING.md) is the
@@ -10,7 +11,6 @@ toolchain setup.
 
 ## Working with the owner
 
-- The owner writes Portuguese (pt-BR): answer in Portuguese. Code, comments, commit messages and documents are English.
 - Nothing here has been tested on a real FM-1 unless the owner says so. Say it in the closing message of any firmware change.
 - When something ships, remind the owner of two things: the site is published by the "Installer" GitHub Actions workflow a few
   minutes after the push to `main`; and the GitHub Release (one per version, tag `vX.Y.Z`, the FM-1 `.fwsc`): try `gh release create` (it was refused with 403 in
@@ -25,13 +25,13 @@ toolchain setup.
 
 ```
 export JIELI_TOOLCHAIN=<dir with pi32v2/bin/clang>   AC79_SDK=<AC79 SDK checkout with cpu/wl82/tools/uboot.boot>
-./build.sh                                  # build/fmini-1-pro-fm1-<version>.bin, build/loader/ota.bin, build/fmini-1-pro-fm1-<version>.fwsc (~30 s)
+./build.sh                                  # build/tercet-fm1-<version>.bin, build/loader/ota.bin, build/tercet-fm1-<version>.fwsc (~30 s)
 sh tests/run_tests.sh > /tmp/tests.log 2>&1 # the whole host suite, 20-30 minutes; run it in the background
 python3 tools/fmini_filter.py                # regenerate firmware/src/eng_fmini_filter.h (filter laws and tables)
 python3 tools/gen_fmini_presets.py           # regenerate firmware/src/eng_fmini_presets.h from tools/fmini_bank.py
 python3 tools/preset_lab.py --wasm docs/emu/felucca.wasm --out DIR     # render and measure the 200 factory patches
 WASI_SDK=<wasi-sdk-25.0 dir> sh web/emu/build_wasi.sh                    # docs/emu (the FM-1 browser emulator)
-python3 web/make_fmini_installer.py build/fmini-1-pro-fm1-<version>.fwsc docs/index.html X.Y.Z  # the site and installer (docs/index.html);
+python3 web/make_tercet_installer.py build/tercet-fm1-<version>.fwsc docs/index.html X.Y.Z  # the site and installer (docs/index.html);
                                              # it embeds the FM-1 package from build/
 ```
 
@@ -57,10 +57,14 @@ BUILDING.md has the SDK clone). If a download is refused by the network allowlis
   different. Any change of a stored value's meaning needs a note in `web/EDITOR_PROTOCOL.md` and, if possible, a migration.
 - Every new firmware build the owner gets carries a new version: bump the patch number (0.0.x) before building, never
   ship a changed firmware under a version already given out. Each release carries the FM-1 package under one tag `vX.Y.Z`.
-- The version is `FMINI_VER_MAJ/MIN/PATCH` and `FMINI_VERSION` in `firmware/src/core.h`; the workflow, the emulator and the installer read it from there. INFO reports it (tag `49`), and the web editor compares it with `FW_LATEST` in `web/editor_fmini.html`: change both with the version.
+- The version is `FMINI_VER_MAJ/MIN/PATCH` and `FMINI_VERSION` in `firmware/src/core.h`; the workflow, the emulator and the installer read it from there. INFO reports it (tag `49`), and the web editor compares it with `FW_LATEST` in `web/editor_tercet.html`: change both with the version.
   (`FELUCCA_VERSION` in `felucca.c` is Felucca's and stays.) After a version bump rebuild `docs/emu` and `docs/index.html`.
 - Until 1.7.0 "FMINI" was called FMUG (files, identifiers, the engine's name on the device and in the editor protocol). Old
   commits, the v1.7.0 release and firmware up to 1.7.0 use that name; the editor accepts both. `fmg_` / `GR_FMG` are leftover short forms.
+- **Names.** The product is Tercet. On the device FMini-1 is named on the ABOUT screen only, with its address; the site, the README and
+  `fmhub.json` credit it prominently, and every support link shows both projects, the original first. These stay as they are, for
+  compatibility or for merges from FMini-1: the `fmini_*` / `FMINI_*` files and identifiers, the engine's name `FMINI`, `fmini1bkp`, the
+  `fmini-*` localStorage keys, the package identity `FM-1_69770100`. The USB name must contain `FM-1`: other installers look for it.
 - New source files carry `SPDX-License-Identifier: GPL-3.0-only`. Credit outside work in `CREDITS.md`.
 - New tests are registered in `tests/run_tests.sh`. `tests/target_budget.txt` (static loop-instruction cost of the render
   functions) and `tests/golden.txt` (render hashes) change only on purpose: `BUDGET_UPDATE=1 python3 tests/target_budget.py
@@ -79,7 +83,7 @@ investigated. The other three sections were not rerun on 1.6.1 but have causes t
 tables lack the FMINI engine, percent values, the DIGITAL conversion). Do not chase them unless asked. The runner's `run()` only
 sets a flag and does not name the failing section: to find one, copy the script, change `run()` to print the section on a non-zero
 exit, and read the log. A test that prints nothing and fails is a `return 1` with no message: run the binary alone.
-`web/test_editor_fmini.py` can fail once when the machine is busy; run it alone before believing it. A new failure outside this
+`web/test_editor_tercet.py` can fail once when the machine is busy; run it alone before believing it. A new failure outside this
 list is yours. The known sections are marked in `tests/run_tests.sh` (`known "..."`: they print `KNOWN FAIL` and do not set
 the suite's failure flag) and in the `KNOWN` list of `web/test_web.mjs`: they still run, so a change to their output stays visible.
 

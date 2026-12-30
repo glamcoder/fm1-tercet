@@ -123,7 +123,7 @@ static void gc_service(uint16_t s, uint16_t e)
 static void gc_chars_rsp(const uint8_t *p, uint16_t n)
 {
     uint16_t i, el = p[1], last = 0;
-    if (el < 7u) {                             /* (FMini-1: malformed; its request's timer is gone, so fail now) */
+    if (el < 7u) {                             /* (Tercet: malformed; its request's timer is gone, so fail now) */
         gc_fail(BLE_CF_GATT, 0);
         return;
     }
@@ -170,7 +170,7 @@ static void gc_descs_rsp(const uint8_t *p, uint16_t n)
 static void gc_groups_rsp(const uint8_t *p, uint16_t n)
 {
     uint16_t i, el = p[1], last = 0;
-    if (el < 6u) {                             /* (FMini-1: a malformed length, 0 would never move on) */
+    if (el < 6u) {                             /* (Tercet: a malformed length, 0 would never move on) */
         gc_fail(BLE_CF_GATT, 0);
         return;
     }

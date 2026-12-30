@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
-"""Build the FMini-1 Pro app, loader and installable firmware package.
+"""Build the Tercet app, loader and installable firmware package.
 
 --release X.Y.Z adds a distribution directory using
 the same version and firmware bytes as the regular build. See BUILDING.md.
@@ -43,7 +43,7 @@ SDK_SHA256 = {
 }
 
 PRODUCT = "FM-1_69770100"           # hardware package identity
-STEM = "fmini-1-pro-fm1"                # output stem: fmini-1-pro-fm1-<version> (set by main)
+STEM = "tercet-fm1"                # output stem: tercet-fm1-<version> (set by main)
 # FELUCCA_CPU2 (firmware/src/felucca.c), unset or 1, the default (1.6.1): the second core is built in, its entry and
 # stacks (firmware/hal/fm1_cpu1.S) linked and its waiting loop (.c1_text) checked; MENU > SYSTEM > 2ND CORE starts it
 # (OFF by default: one core, as 1.6). FELUCCA_CPU2=0: none of it is built (1.6's one-core code and RAM)
@@ -374,7 +374,7 @@ def main():
         ap.error("this build targets FM-1 only")
     core_h = (FW / "src" / "core.h").read_text()
     m0 = re.search(r'#define FMINI_VERSION "v(\d+\.\d+\.\d+)"', core_h)
-    STEM = "fmini-1-pro-fm1-" + (m0[1] if m0 else "dev")
+    STEM = "tercet-fm1-" + (m0[1] if m0 else "dev")
     if a.release and (not m0 or a.release != m0[1]):
         raise SystemExit("--release must match FMINI_VERSION in firmware/src/core.h")
     name = STEM + ".fwsc"

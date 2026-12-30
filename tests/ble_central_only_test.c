@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* FMini-1's central-only build of Optimist's stack (BLE_ADVERTISE 0, firmware/src/ble/ble_cfg.h): the real stack
+/* Tercet's central-only build of Optimist's stack (BLE_ADVERTISE 0, firmware/src/ble/ble_cfg.h): the real stack
  * against a driver that counts what it is asked to do. Enabled, after a scan stops, after an attempt is cancelled and
  * after BLE OFF / ON, nothing ever advertises (a phone or computer can never connect to the FM-1); and a malformed
  * service response from a peripheral ends discovery instead of hanging the interrupt.

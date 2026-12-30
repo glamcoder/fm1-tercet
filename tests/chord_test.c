@@ -28,6 +28,7 @@ static void reset(void)
     fm1_in.notes = kb_prev = 0; mo_w = mo_r = 0; usb.config = 1;
     trk[0].p[P_VOICE] = V_POLY; trk[0].p[P_SCALE] = 1; trk[0].p[P_ROOT] = 0;   /* C major, POLY */
     events_block(CTL);
+    mo_w = mo_r = 0;                /* (the block sends the note-offs the last case's panic still owed: midi_echo_flush) */
 }
 /* the chord track 0 plays on note r: "n1 n2 n3 [n4]" compared with want (0-terminated) */
 static int chord_is(uint32_t r, const uint8_t *want)

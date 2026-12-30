@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build the FMini-1 Pro launch page with its FM-1 installer and firmware embedded.
+"""Build the Tercet launch page with its FM-1 installer and firmware embedded.
 
-  web/make_fmini_installer.py build/fmini-1-pro-fm1-<version>.fwsc OUT.html [VERSION]
+  web/make_tercet_installer.py build/tercet-fm1-<version>.fwsc OUT.html [VERSION]
 
 Serve over HTTPS or http://localhost in a browser with Web MIDI and SysEx support.
 """
@@ -26,9 +26,9 @@ def package(path, version):
             "pkg": "data:application/octet-stream;base64," + base64.b64encode(raw).decode()}
 
 
-def main(pkg, out, version="1.0.3"):
+def main(pkg, out, version="1.0.4"):
     firmware = package(pkg, version)
-    html = (HERE / "site_fmini.html").read_text(encoding="utf-8")
+    html = (HERE / "site_tercet.html").read_text(encoding="utf-8")
     lib = "\n".join(strip_module((HERE / f).read_text(encoding="utf-8")) for f in ("fm1pkg.js", "fm1ota.js", "fm1backup.js"))
     meta = json.dumps({"version": version, "pkgs": [firmware]})
     imgs = {p.stem: ("data:image/" + ("webp" if p.suffix == ".webp" else "png") + ";base64,") + base64.b64encode(p.read_bytes()).decode() for p in sorted((HERE.parent / "assets" / "site").glob("*.*"))}
@@ -36,7 +36,7 @@ def main(pkg, out, version="1.0.3"):
     html = html.replace("/*IMGS*/{}", json.dumps(imgs)).replace("/*PRESETS*/[]", json.dumps(names))
     for mark in ("/*LIB*/", "/*META*/"):
         if html.count(mark) != 1:
-            raise SystemExit(f"site_fmini.html must contain {mark} once")
+            raise SystemExit(f"site_tercet.html must contain {mark} once")
     html = html.replace("/*LIB*/", lib).replace("/*META*/", meta)
     Path(out).write_text(html, encoding="utf-8")
     print(f"{out}: {len(html)} B, {firmware['product']} v{version}")
