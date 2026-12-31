@@ -1094,6 +1094,16 @@ int main(int argc, char **argv)
             if (!fa_tp || !fa_sc) { printf("seq tempo pop-up\n"); return 1; }
             fpress(B_OCTUP);                              /* another button closes TAP TEMPO only */
             if (fa_tp || !fa_sc) { printf("seq tempo closes\n"); return 1; }
+            {   /* KNOB 4 is the TEMPO line, both ways; it does not open TAP TEMPO (issue 18) */
+                int16_t b0;
+                song.g[G_BPM] = 120;
+                fa_sc_row = 0;
+                fturn(EN_K1 + 3, 1);
+                b0 = song.g[G_BPM];
+                if (b0 <= 120 || fa_sc_row != 3u || fa_tp || !fa_sc) { printf("seq knob 4 up: bpm %d row %d\n", b0, fa_sc_row); return 1; }
+                fturn(EN_K1 + 3, -1);
+                if (song.g[G_BPM] >= b0 || fa_tp || !fa_sc) { printf("seq knob 4 down: bpm %d\n", song.g[G_BPM]); return 1; }
+            }
             fpress(B_SEQ);                                /* a press on the settings: back to the grid */
             if (fa_sc || !fa_sq) { printf("seq back to grid (%d %d)\n", fa_sc, fa_sq); return 1; }
             fpress(B_SEQ);                                /* a tap inside the grid: it closes */

@@ -40,7 +40,6 @@
 
 static uint8_t fa_page;                                  /* 0..6 */
 #define FA_K14 "K1-K4"
-#define FA_K13 "K1-K3"
 #define FA_SCL "SCL"
 #define FA_SEL "SELECT"
 #define FA_ALG "ALGO"
@@ -990,9 +989,9 @@ static void fa_tp_begin(void)
     fa_tp = 1;
     fa_tp_n = 0;
 }
-static void fa_tp_turn(int32_t s)
+static void fa_tp_turn(uint32_t role, int32_t s)              /* role: the encoder turned (its own acceleration) */
 {
-    song.g[G_BPM] = (int16_t)clamp(song.g[G_BPM] + fmg_acc(EN_ALGO, s, 200), GP[G_BPM].min, GP[G_BPM].max);
+    song.g[G_BPM] = (int16_t)clamp(song.g[G_BPM] + fmg_acc(role, s, 200), GP[G_BPM].min, GP[G_BPM].max);
     fmg_tempo_sync();
 }
 /* the tempo is the mean beat of the taps of this measurement: from the first two taps on, the span of the last five
@@ -1032,8 +1031,9 @@ static void fa_tp_draw(void)
     fa_ctext(120, 136, &AF_S, "TAP TEMPO: button " FA_EDT, FA_CR);
     fa_ctext(120, 153, &AF_X, FA_ALG "=TEMPO  OTHER KEY=CLOSE", FA_MU);
 }
-/* the SEQ settings pop-up: ALGORITHM turns the line SELECT picked; the TEMPO line opens TAP TEMPO (as the ARP's) */
-static void fa_sc_turn(uint32_t row, int32_t s)
+/* the SEQ settings pop-up: ALGORITHM turns the line SELECT picked (on TEMPO it opens TAP TEMPO, as the ARP's);
+ * KNOB 1..4 are the four lines. role: the encoder turned */
+static void fa_sc_turn(uint32_t row, uint32_t role, int32_t s)
 {
     track_t *t = TSEL;
     if (row < 3u) {
@@ -1043,7 +1043,7 @@ static void fa_sc_turn(uint32_t row, int32_t s)
         motion_capture(t, FA_SC_ID[row], *vp);
         ml_knob(t, FA_SC_ID[row]);
     } else {
-        fa_tp_turn(s);
+        fa_tp_turn(role, s);
     }
 }
 static void fa_sc_dialog(void)
@@ -1060,7 +1060,7 @@ static void fa_sc_dialog(void)
             fmt_int(val, song.g[G_BPM]);
         fa_line(70 + (int32_t)i * 28, FA_SC_LB[i], val, i == fa_sc_row);
     }
-    fa_ctext(120, 196, &AF_S, FA_SEL "  " FA_ALG "  " FA_K13 "  SEQ=CLOSE", FA_MU);
+    fa_ctext(120, 196, &AF_S, FA_SEL "  " FA_ALG "  " FA_K14 "  SEQ=CLOSE", FA_MU);
 }
 
 static void fa_seq_note(track_t *t, uint32_t note)
@@ -3069,7 +3069,7 @@ static void fa_input(void)
     if (fa_tp) {                                          /* TAP TEMPO: ALGORITHM turns the tempo; SELECT or a knob closes it */
         int32_t close = 0;
         if ((s = panel_enc(EN_ALGO)) != 0)
-            fa_tp_turn(s);
+            fa_tp_turn(EN_ALGO, s);
         if (panel_enc(EN_SELECT) != 0)
             close = 1;
         for (k = 0; k < 4u; k++)
@@ -3083,20 +3083,20 @@ static void fa_input(void)
         if ((s = panel_enc(EN_SELECT)) != 0)
             fa_sc_row = (uint8_t)((fa_sc_row + FA_SC_N + (s > 0 ? 1u : FA_SC_N - 1u)) % FA_SC_N);
         if ((s = panel_enc(EN_ALGO)) != 0) {
-            fa_sc_turn(fa_sc_row, s);
+            fa_sc_turn(fa_sc_row, EN_ALGO, s);
             if (fa_sc_row == 3u)                          /* TEMPO: the TAP TEMPO pop-up opens */
                 fa_tp_begin();
         }
-        for (k = 0; k < 3u; k++)
+        for (k = 0; k < FA_SC_N; k++)                     /* KNOB 4: the tempo in place (TAP TEMPO would close at its next detent) */
             if ((s = panel_enc(EN_K1 + k)) != 0) {
-                fa_sc_turn(k, s);
+                fa_sc_turn(k, EN_K1 + k, s);
                 fa_sc_row = (uint8_t)k;
             }
         return;
     }
     if (fa_sq) {                                          /* the SEQ pop-up: ALGORITHM is the tempo (its own pop-up opens with it) */
         if ((s = panel_enc(EN_ALGO)) != 0) {
-            fa_tp_turn(s);
+            fa_tp_turn(EN_ALGO, s);
             fa_tp_begin();
         }
         if ((s = panel_enc(EN_SELECT)) != 0)              /* REC armed: right a rest, left back one slot (fa_seq_rest) */
