@@ -7,6 +7,6 @@
   "editor": "https://tercet.glamcoder.org/editor/",
   "image": "assets/tercet-splash.png",
   "color": "#E04632",
-  "sounds": "from FMini-1 by Guilherme Ruppert (GPL-3.0): ten preset demo MP3s in docs/sounds; the firmware itself is all synthesised",
+  "sounds": "CC0: FMini-1 by Guilherme Ruppert (GPL-3.0)",
   "verify": "hub-5b17b9c9"
 }
